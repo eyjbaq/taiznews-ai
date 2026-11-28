@@ -1,9 +1,9 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-11-28T11:01:13.016392+00:00",
-  "last_sync_at": "2026-11-28T11:01:09.907493+00:00",
-  "total_posts_analyzed": 21,
+  "updated_at": "2026-11-28T15:01:56.092959+00:00",
+  "last_sync_at": "2026-11-28T15:01:54.191636+00:00",
+  "total_posts_analyzed": 22,
   "daily_caps": {
     "max_daily_reels": 6,
     "max_daily_standard_reels": 3,
@@ -29,13 +29,13 @@
       "count": 11,
       "total_engagement": 189,
       "avg_engagement": 12.41,
-      "weight": 0.75
+      "weight": 0.79
     },
     "map_reel": {
-      "count": 10,
-      "total_engagement": 227,
-      "avg_engagement": 25.49,
-      "weight": 1.25
+      "count": 11,
+      "total_engagement": 234,
+      "avg_engagement": 19.02,
+      "weight": 1.21
     }
   },
   "category_performance": {
@@ -46,16 +46,16 @@
       "weight": 1.0
     },
     "أمن": {
-      "count": 17,
-      "total_engagement": 399,
-      "avg_engagement": 16.49,
+      "count": 18,
+      "total_engagement": 406,
+      "avg_engagement": 13.17,
       "weight": 1.25
     },
     "خدمات": {
       "count": 1,
       "total_engagement": 9,
       "avg_engagement": 8.35,
-      "weight": 1.088
+      "weight": 1.22
     },
     "اقتصاد": {
       "count": 2,
@@ -102,9 +102,9 @@
       "weight": 0.75
     },
     "zariyah": {
-      "count": 3,
-      "total_engagement": 51,
-      "avg_engagement": 12.68,
+      "count": 4,
+      "total_engagement": 58,
+      "avg_engagement": 10.69,
       "weight": 0.75
     }
   },
@@ -152,9 +152,9 @@
       "weight": 1.0
     },
     "14": {
-      "count": 5,
-      "total_engagement": 121,
-      "avg_engagement": 15.09,
+      "count": 6,
+      "total_engagement": 128,
+      "avg_engagement": 12.26,
       "weight": 1.0
     },
     "18": {
@@ -230,5 +230,5 @@
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 21 منشوراً | أفضل صيغة: map_reel (متوسط 25.5) | أعلى تصنيف تفاعلاً: أمن (16.5) | أفضل صوت: saleh (49.6)"
+  "learnings_summary": "تم تحليل 22 منشوراً | أفضل صيغة: map_reel (متوسط 19.0) | أعلى تصنيف تفاعلاً: أمن (13.2) | أفضل صوت: saleh (49.6)"
 }
