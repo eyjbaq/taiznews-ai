@@ -1,8 +1,8 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-11-28T15:01:56.092959+00:00",
-  "last_sync_at": "2026-11-28T15:01:54.191636+00:00",
+  "updated_at": "2026-11-28T17:01:21.419204+00:00",
+  "last_sync_at": "2026-11-28T17:01:17.369496+00:00",
   "total_posts_analyzed": 22,
   "daily_caps": {
     "max_daily_reels": 6,
@@ -27,15 +27,15 @@
     },
     "standard_reel": {
       "count": 11,
-      "total_engagement": 189,
-      "avg_engagement": 12.41,
-      "weight": 0.79
+      "total_engagement": 190,
+      "avg_engagement": 10.17,
+      "weight": 0.75
     },
     "map_reel": {
       "count": 11,
       "total_engagement": 234,
       "avg_engagement": 19.02,
-      "weight": 1.21
+      "weight": 1.25
     }
   },
   "category_performance": {
@@ -47,21 +47,21 @@
     },
     "أمن": {
       "count": 18,
-      "total_engagement": 406,
-      "avg_engagement": 13.17,
+      "total_engagement": 407,
+      "avg_engagement": 10.66,
       "weight": 1.25
     },
     "خدمات": {
       "count": 1,
       "total_engagement": 9,
       "avg_engagement": 8.35,
-      "weight": 1.22
+      "weight": 1.25
     },
     "اقتصاد": {
       "count": 2,
       "total_engagement": 7,
       "avg_engagement": 4.86,
-      "weight": 0.75
+      "weight": 0.782
     },
     "سياسة": {
       "count": 0,
@@ -97,8 +97,8 @@
     },
     "ali": {
       "count": 7,
-      "total_engagement": 64,
-      "avg_engagement": 11.79,
+      "total_engagement": 65,
+      "avg_engagement": 9.76,
       "weight": 0.75
     },
     "zariyah": {
@@ -225,10 +225,10 @@
     },
     "04": {
       "count": 1,
-      "total_engagement": 5,
-      "avg_engagement": 5.0,
+      "total_engagement": 6,
+      "avg_engagement": 5.35,
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 22 منشوراً | أفضل صيغة: map_reel (متوسط 19.0) | أعلى تصنيف تفاعلاً: أمن (13.2) | أفضل صوت: saleh (49.6)"
+  "learnings_summary": "تم تحليل 22 منشوراً | أفضل صيغة: map_reel (متوسط 19.0) | أعلى تصنيف تفاعلاً: أمن (10.7) | أفضل صوت: saleh (49.6)"
 }
