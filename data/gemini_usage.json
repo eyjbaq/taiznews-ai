@@ -1,18 +1,18 @@
 {
   "gemini-3.6-flash": {
-    "usage_count": 2,
+    "usage_count": 3,
     "daily_limit": 20,
     "first_request_at": "2026-11-29T11:02:58.292641+00:00",
     "exhausted_at": null,
     "exhausted_reason": null,
-    "last_request_at": "2026-11-29T13:01:50.351901+00:00"
+    "last_request_at": "2026-11-29T15:03:18.507217+00:00"
   },
   "gemini-3.5-flash": {
     "usage_count": 0,
     "daily_limit": 20,
     "first_request_at": null,
-    "exhausted_at": "2026-11-28T15:03:11.242168+00:00",
-    "exhausted_reason": "429 You exceeded your current quota",
+    "exhausted_at": null,
+    "exhausted_reason": null,
     "last_request_at": "2026-11-26T13:06:11.046941+00:00"
   },
   "gemini-2.5-flash": {
@@ -23,9 +23,9 @@
     "exhausted_reason": null
   },
   "gemini-3.5-flash-lite": {
-    "usage_count": 2,
+    "usage_count": 0,
     "daily_limit": 500,
-    "first_request_at": "2026-11-28T15:03:13.410203+00:00",
+    "first_request_at": null,
     "exhausted_at": null,
     "exhausted_reason": null,
     "last_request_at": "2026-11-28T18:47:23.694814+00:00"
