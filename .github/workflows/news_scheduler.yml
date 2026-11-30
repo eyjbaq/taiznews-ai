@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: taiznews-newsroom
+  cancel-in-progress: false
+
 jobs:
   run-newsroom:
     name: Collect, Edit, Render & Publish
