@@ -41,6 +41,12 @@ from app.processing.history import (
     load_published_history,
     record_published_post,
 )
+from app.processing.ledger import (
+    begin_publication,
+    mark_published,
+    mark_failed,
+    recover_stale_publishing,
+)
 from app.processing.normalize import normalize_articles
 from app.processing.relevance import (
     filter_fresh_articles,
@@ -378,6 +384,22 @@ def run_pipeline(
         return source_reliability.get(article.source, 0.0)
 
     reliable = [a for a in normalized if _article_reliability(a) >= minimum_reliability]
+    history_entries = load_published_history()
+
+    # Recover interrupted publications before calculating unseen candidates.
+    if not dry_run:
+        unknown_urls = recover_stale_publishing()
+
+        if unknown_urls:
+            save_processed_urls(
+                unknown_urls,
+                DEFAULT_PROCESSED_PATH,
+            )
+            LOGGER.warning(
+                "Excluded %d articles with unknown publication status.",
+                len(unknown_urls),
+            )
+
     processed_urls = load_processed_urls(DEFAULT_PROCESSED_PATH)
     unseen = [a for a in reliable if a.url not in processed_urls]
     fresh_unseen = filter_fresh_articles(unseen, max_age_hours=24.0)
@@ -385,7 +407,6 @@ def run_pipeline(
     taiz_raw = filter_relevant(fresh_unseen)
     yemen_raw = filter_yemen_trend(fresh_unseen) if run_plan.get("allow_yemen_trend", False) else []
 
-    history_entries = load_published_history()
     taiz_fresh = filter_against_published_history(taiz_raw, history_entries)
     yemen_fresh = filter_against_published_history(yemen_raw, history_entries) if yemen_raw else []
 
@@ -480,6 +501,15 @@ def run_pipeline(
             else None
         )
 
+        # Persist publishing intent BEFORE calling Facebook.
+        ledger_id = None
+        if not dry_run:
+            ledger_id = begin_publication(
+                article=article,
+                post=post,
+                chosen_format=post.chosen_format or "photo_card",
+            )
+
         pub_result, actual_fmt, used_voice_key = _dispatch_selected_post(
             post=post,
             article=article,
@@ -489,6 +519,19 @@ def run_pipeline(
             dry_run=dry_run,
             sched_ts=sched_ts,
         )
+
+        # Update the lifecycle immediately after dispatch returns.
+        if not dry_run:
+            if pub_result:
+                mark_published(ledger_id, pub_result)
+            else:
+                mark_failed(
+                    ledger_id,
+                    error=(
+                        f"Facebook returned no result; "
+                        f"error_code={facebook_publisher.last_error_code}"
+                    ),
+                )
 
         if pub_result:
             published_urls.add(article.url)
