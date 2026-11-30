@@ -58,6 +58,7 @@ jobs:
           python -m app.main
 
       - name: Commit and push tracking & history files
+        if: always()
         run: |
           git config --global user.name "taiznews-bot"
           git config --global user.email "bot@taiznews.ai"
