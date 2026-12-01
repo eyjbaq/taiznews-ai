@@ -32,9 +32,32 @@ jobs:
           cache: 'pip'
 
       - name: Install system dependencies (FFmpeg & Raqm for Arabic rendering)
+        timeout-minutes: 8
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg libraqm-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev
+          set -euo pipefail
+
+          APT_OPTS="-o Acquire::Retries=5 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30"
+
+          for attempt in 1 2 3; do
+            echo "APT installation attempt ${attempt}/3"
+
+            if sudo apt-get $APT_OPTS update && \
+              sudo apt-get $APT_OPTS install -y ffmpeg libraqm-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev; then
+              echo "System dependencies installed successfully."
+              exit 0
+            fi
+
+            echo "APT attempt ${attempt}/3 failed." >&2
+
+            if [ "$attempt" -lt 3 ]; then
+              echo "Retrying in 15 seconds..."
+              sleep 15
+            fi
+          done
+
+          echo "ERROR: System dependency installation failed after 3 attempts." >&2
+          exit 1
 
       - name: Install Python dependencies
         run: |
@@ -64,3 +87,4 @@ jobs:
           git config --global user.email "bot@taiznews.ai"
           git add data/*.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: sync brain memory & published history [skip ci]" && git pull --rebase --autostash && git push)
+
