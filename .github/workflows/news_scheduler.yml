@@ -32,7 +32,7 @@ jobs:
           cache: 'pip'
 
       - name: Install system dependencies (FFmpeg & Raqm for Arabic rendering)
-        timeout-minutes: 8
+        timeout-minutes: 15
         shell: bash
         run: |
           set -euo pipefail
