@@ -5,6 +5,8 @@ from __future__ import annotations
 import calendar
 import logging
 import re
+import time
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -26,6 +28,16 @@ RSS_HEADERS = {
     ),
     "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*;q=0.8",
 }
+
+# Monitoring is optional and must never prevent RSS collection.
+try:
+    from app.monitoring.source_health import build_result, record_run
+except ImportError:
+    try:
+        from ..monitoring.source_health import build_result, record_run
+    except ImportError:
+        build_result = None
+        record_run = None
 
 
 def load_sources(config_path: Optional[Path] = None) -> List[Dict[str, Any]]:
@@ -75,6 +87,80 @@ def _published_datetime(entry: Any) -> datetime:
                 LOGGER.debug("Could not parse feed date %r", text_value)
 
     return datetime.now(timezone.utc)
+
+
+def _raw_entry_datetime(entry: Any) -> Optional[datetime]:
+    """Read a real feed timestamp without using the now() fallback."""
+
+    for parsed_field in (
+        "published_parsed",
+        "updated_parsed",
+        "created_parsed",
+    ):
+        parsed_value = getattr(entry, parsed_field, None)
+        if parsed_value:
+            try:
+                return datetime.fromtimestamp(
+                    calendar.timegm(parsed_value),
+                    tz=timezone.utc,
+                )
+            except (TypeError, ValueError, OverflowError, OSError):
+                pass
+
+    for text_field in ("published", "updated", "created", "date"):
+        text_value = getattr(entry, text_field, None)
+        if text_value:
+            try:
+                parsed = date_parser.parse(str(text_value))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                return parsed.astimezone(timezone.utc)
+            except (TypeError, ValueError, OverflowError, OSError):
+                pass
+
+    return None
+
+
+def _source_health_metrics(
+    entries: List[Any],
+) -> Dict[str, Any]:
+    """Calculate raw feed metrics independently of article conversion."""
+
+    now = datetime.now(timezone.utc)
+    valid_dates = []
+
+    urls = []
+    for entry in entries:
+        try:
+            url = str(getattr(entry, "link", "") or "").strip()
+            if url:
+                urls.append(url)
+        except Exception:
+            pass
+
+        try:
+            published = _raw_entry_datetime(entry)
+            if published is not None and published <= now:
+                valid_dates.append(published)
+        except Exception:
+            # A monitoring-only failure must not affect RSS parsing.
+            continue
+
+    latest_age = None
+    if valid_dates:
+        latest_date = max(valid_dates)
+        latest_age = max(
+            0.0,
+            (now - latest_date).total_seconds() / 3600.0,
+        )
+
+    duplicate_count = len(urls) - len(set(urls))
+
+    return {
+        "raw_items_count": len(entries),
+        "latest_item_age_hours": latest_age,
+        "duplicate_urls_count": duplicate_count,
+    }
 
 
 def _entry_image_url(entry: Any) -> Optional[str]:
@@ -150,39 +236,119 @@ def fetch_rss_articles(
     max_entries_per_source: int = 30,
 ) -> List[Article]:
     """Fetch configured RSS feeds concurrently and map entries to Article objects."""
+
     sources = load_sources(config_path)
     articles: List[Article] = []
+
+    monitoring_results: List[Dict[str, Any]] = []
+    monitoring_lock = threading.Lock()
 
     def _fetch_source(source: Dict[str, Any]) -> List[Article]:
         source_name = str(source["name"])
         feed_url = str(source["feed_url"])
+
+        started_at = time.monotonic()
+        response_status = None
+        status = "exception"
+        error = None
+        raw_items_count = 0
+        articles_count = 0
+        latest_item_age_hours = None
+        duplicate_urls_count = 0
+
         try:
             response = requests.get(feed_url, headers=RSS_HEADERS, timeout=timeout)
+            response_status = response.status_code
+
             if response.status_code != 200:
+                status = "http_error"
                 LOGGER.warning("RSS source failed (%s): HTTP status %d", source_name, response.status_code)
                 return []
 
             text_prefix = response.text.lstrip("\ufeff \t\r\n")[:100].lower()
             if text_prefix.startswith("<!doctype html") or text_prefix.startswith("<html"):
+                status = "html_instead_of_xml"
                 LOGGER.warning("RSS source skipped (%s): HTML response received instead of XML", source_name)
                 return []
 
             parsed_feed = feedparser.parse(response.content)
-            if getattr(parsed_feed, "bozo", False) and not getattr(parsed_feed, "entries", []):
+
+            entries = getattr(parsed_feed, "entries", [])
+            raw_items_count = len(entries)
+
+            # Metrics are isolated from article conversion.
+            try:
+                metrics = _source_health_metrics(entries)
+                latest_item_age_hours = metrics["latest_item_age_hours"]
+                duplicate_urls_count = metrics["duplicate_urls_count"]
+            except Exception as metrics_exc:
+                LOGGER.warning(
+                    "RSS monitoring metrics failed (%s): %s",
+                    source_name,
+                    metrics_exc,
+                )
+
+            if getattr(parsed_feed, "bozo", False) and not entries:
                 raise ValueError(f"invalid or empty feed ({parsed_feed.bozo_exception})")
 
+            if not entries:
+                status = "empty_feed"
+                return []
+
             source_articles = []
-            for entry in parsed_feed.entries[:max_entries_per_source]:
+            for entry in entries[:max_entries_per_source]:
                 article = _entry_to_article(entry, source_name)
                 if article:
                     source_articles.append(article)
+
+            articles_count = len(source_articles)
+            status = "ok"
+
             LOGGER.info("RSS source %s: %d articles", source_name, len(source_articles))
             return source_articles
-        except (requests.RequestException, ValueError, UnicodeError) as exc:
+
+        except requests.Timeout as exc:
+            status = "timeout"
+            error = str(exc)
             LOGGER.warning("RSS source failed (%s): %s", source_name, exc)
             return []
 
+        except (requests.RequestException, ValueError, UnicodeError) as exc:
+            status = "exception"
+            error = str(exc)
+            LOGGER.warning("RSS source failed (%s): %s", source_name, exc)
+            return []
+
+        finally:
+            # Recording is deliberately isolated from the collector's behavior.
+            try:
+                if build_result is not None:
+                    elapsed_ms = (time.monotonic() - started_at) * 1000.0
+
+                    result = build_result(
+                        name=source_name,
+                        status=status,
+                        http_status=response_status,
+                        response_time_ms=elapsed_ms,
+                        raw_items_count=raw_items_count,
+                        articles_count=articles_count,
+                        latest_item_age_hours=latest_item_age_hours,
+                        duplicate_urls_count=duplicate_urls_count,
+                        error=error,
+                    )
+
+                    with monitoring_lock:
+                        monitoring_results.append(result)
+
+            except Exception as monitoring_exc:
+                LOGGER.warning(
+                    "Could not record RSS source health (%s): %s",
+                    source_name,
+                    monitoring_exc,
+                )
+
     from concurrent.futures import ThreadPoolExecutor, as_completed
+
     with ThreadPoolExecutor(max_workers=min(len(sources), 8)) as executor:
         futures = [executor.submit(_fetch_source, s) for s in sources]
         for future in as_completed(futures):
@@ -190,6 +356,13 @@ def fetch_rss_articles(
                 articles.extend(future.result())
             except Exception as e:
                 LOGGER.warning("Error fetching RSS source: %s", e)
+
+    # Persist monitoring results only after all source workers have completed.
+    try:
+        if record_run is not None:
+            record_run(monitoring_results)
+    except Exception as exc:
+        LOGGER.warning("RSS source health recording failed safely: %s", exc)
 
     return articles
 
