@@ -1,0 +1,89 @@
+{
+  "sources": {
+    "BBC عربي": {
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-02T08:41:06Z",
+      "state": "ok"
+    },
+    "الجزيرة (اليمن)": {
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-02T08:41:06Z",
+      "state": "ok"
+    },
+    "الصحوة نت": {
+      "first_failed_at": "2026-12-02T08:41:06Z",
+      "last_error": "HTTPSConnectionPool(host='alsahwa-net.net', port=443): Max retries exceeded with url: /rss (Caused by NameResolutionError(\"HTTPSConnection(host='alsahwa-net.net', port=443): Failed to resolve 'alsahwa-net.net' ([Errno -2] Name or service not known)\"))",
+      "last_http_status": null,
+      "last_ok_at": null,
+      "state": "failing"
+    },
+    "العربية (اليمن)": {
+      "first_failed_at": "2026-12-02T08:41:06Z",
+      "last_error": "http_error",
+      "last_http_status": 403,
+      "last_ok_at": null,
+      "state": "failing"
+    },
+    "المشهد اليمني": {
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-02T08:41:06Z",
+      "state": "ok"
+    },
+    "جوجل نيوز (اليمن)": {
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-02T08:41:06Z",
+      "state": "ok"
+    },
+    "جوجل نيوز (تعز)": {
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-02T08:41:06Z",
+      "state": "ok"
+    },
+    "سبأ نت": {
+      "first_failed_at": "2026-12-02T08:41:06Z",
+      "last_error": "http_error",
+      "last_http_status": 404,
+      "last_ok_at": null,
+      "state": "failing"
+    },
+    "سكاي نيوز عربية": {
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-02T08:41:06Z",
+      "state": "ok"
+    },
+    "فرانس 24": {
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-02T08:41:06Z",
+      "state": "ok"
+    },
+    "كريتر سكاي": {
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-02T08:41:06Z",
+      "state": "ok"
+    },
+    "يمن مونيتور": {
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-02T08:41:06Z",
+      "state": "ok"
+    }
+  },
+  "version": 1
+}
