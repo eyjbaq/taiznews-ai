@@ -36,11 +36,11 @@
       "state": "ok"
     },
     "جوجل نيوز (اليمن)": {
-      "first_failed_at": "2026-12-02T15:07:15Z",
-      "last_error": "http_error",
-      "last_http_status": 429,
-      "last_ok_at": "2026-12-02T08:41:06Z",
-      "state": "failing"
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-02T17:00:59Z",
+      "state": "ok"
     },
     "جوجل نيوز (تعز)": {
       "first_failed_at": null,
@@ -64,11 +64,11 @@
       "state": "ok"
     },
     "فرانس 24": {
-      "first_failed_at": null,
-      "last_error": null,
-      "last_http_status": 200,
+      "first_failed_at": "2026-12-02T17:00:59Z",
+      "last_error": "http_error",
+      "last_http_status": 403,
       "last_ok_at": "2026-12-02T08:41:06Z",
-      "state": "ok"
+      "state": "failing"
     },
     "كريتر سكاي": {
       "first_failed_at": null,
