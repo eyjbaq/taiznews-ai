@@ -1,11 +1,11 @@
 {
   "gemini-3.6-flash": {
-    "usage_count": 1,
+    "usage_count": 2,
     "daily_limit": 20,
     "first_request_at": "2026-12-03T11:14:02.566121+00:00",
     "exhausted_at": null,
     "exhausted_reason": null,
-    "last_request_at": "2026-12-03T11:14:02.566121+00:00"
+    "last_request_at": "2026-12-03T15:04:07.398106+00:00"
   },
   "gemini-3.5-flash": {
     "usage_count": 0,
