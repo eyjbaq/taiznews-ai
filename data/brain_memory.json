@@ -1,9 +1,9 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-04T07:42:03.654071+00:00",
-  "last_sync_at": "2026-12-04T07:42:02.401920+00:00",
-  "total_posts_analyzed": 28,
+  "updated_at": "2026-12-04T15:01:36.831472+00:00",
+  "last_sync_at": "2026-12-04T15:01:33.407840+00:00",
+  "total_posts_analyzed": 29,
   "daily_caps": {
     "max_daily_reels": 6,
     "max_daily_standard_reels": 3,
@@ -28,14 +28,14 @@
     "standard_reel": {
       "count": 13,
       "total_engagement": 209,
-      "avg_engagement": 9.55,
-      "weight": 0.772
+      "avg_engagement": 11.46,
+      "weight": 1.024
     },
     "map_reel": {
-      "count": 15,
-      "total_engagement": 305,
-      "avg_engagement": 15.18,
-      "weight": 1.228
+      "count": 16,
+      "total_engagement": 308,
+      "avg_engagement": 10.92,
+      "weight": 0.976
     }
   },
   "category_performance": {
@@ -46,16 +46,16 @@
       "weight": 1.0
     },
     "أمن": {
-      "count": 24,
-      "total_engagement": 497,
-      "avg_engagement": 15.89,
+      "count": 25,
+      "total_engagement": 500,
+      "avg_engagement": 12.65,
       "weight": 1.25
     },
     "خدمات": {
       "count": 1,
       "total_engagement": 9,
       "avg_engagement": 8.35,
-      "weight": 1.11
+      "weight": 1.243
     },
     "اقتصاد": {
       "count": 2,
@@ -84,16 +84,16 @@
       "weight": 1.25
     },
     "maryam": {
-      "count": 6,
-      "total_engagement": 87,
-      "avg_engagement": 10.24,
-      "weight": 0.897
+      "count": 7,
+      "total_engagement": 90,
+      "avg_engagement": 7.71,
+      "weight": 0.75
     },
     "saleh": {
       "count": 7,
       "total_engagement": 237,
       "avg_engagement": 12.43,
-      "weight": 1.088
+      "weight": 1.129
     },
     "ali": {
       "count": 8,
@@ -104,8 +104,8 @@
     "zariyah": {
       "count": 6,
       "total_engagement": 95,
-      "avg_engagement": 13.71,
-      "weight": 1.2
+      "avg_engagement": 14.16,
+      "weight": 1.25
     }
   },
   "hourly_engagement": {
@@ -152,9 +152,9 @@
       "weight": 1.0
     },
     "14": {
-      "count": 8,
-      "total_engagement": 172,
-      "avg_engagement": 15.1,
+      "count": 9,
+      "total_engagement": 175,
+      "avg_engagement": 10.86,
       "weight": 1.0
     },
     "18": {
@@ -190,7 +190,7 @@
     "16": {
       "count": 4,
       "total_engagement": 124,
-      "avg_engagement": 17.99,
+      "avg_engagement": 16.94,
       "weight": 1.0
     },
     "05": {
@@ -230,5 +230,5 @@
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 28 منشوراً | أفضل صيغة: map_reel (متوسط 15.2) | أعلى تصنيف تفاعلاً: أمن (15.9) | أفضل صوت: adam (14.3)"
+  "learnings_summary": "تم تحليل 29 منشوراً | أفضل صيغة: standard_reel (متوسط 11.5) | أعلى تصنيف تفاعلاً: أمن (12.7) | أفضل صوت: adam (14.3)"
 }
