@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-04T23:46:50.982684+00:00",
+    "headline": "إصابة 6 مدنيين بينهم أطفال ونساء جراء استهداف طال أحياء سكنية في تعز",
+    "body": "أصيب ستة مدنيين بينهم ثلاثة أطفال وامرأتان جراء استهداف طال مناطق سكنية في مدينة تعز ومديرية صبر الموادم. وأفادت مصادر محلية بأن الاستهداف طال حي شارع الثلاثين بمدينة تعز وعزلة كحلان بمديرية صبر الموادم ما أسفر عن وقوع إصابات في صفوف المدنيين ووقوع خسائر في الممتلكات.",
+    "category": "أمن",
+    "post_type": "standard_reel",
+    "voice_id": "maryam",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "قصف حوثي يخلّف 6 جرحى بينهم أطفال ونساء في تعز",
+    "article_url": "https://www.yemenmonitor.com/Details/ArtMID/908/ArticleID/189889?utm_source=rss&utm_medium=rss&utm_campaign=%25d9%2582%25d8%25b5%25d9%2581-%25d8%25ad%25d9%2588%25d8%25ab%25d9%258a-%25d9%258a%25d8%25ae%25d9%2584%25d9%2591%25d9%2581-6-%25d8%25ac%25d8%25b1%25d8%25ad%25d9%2589-%25d8%25a8%25d9%258a%25d9%2586%25d9%2587%25d9%2585-%25d8%25a3%25d8%25b7%25d9%2581%25d8%25a7%25d9%2584-%25d9%2588%25d9%2586%25d8%25b3%25d8%25a7%25d8%25a1",
+    "article_source": "يمن مونيتور",
+    "post_id": "1585642246919295",
+    "photo_id": "1585642246919295",
+    "post_url": "https://www.facebook.com/reel/1585642246919295"
+  },
+  {
     "published_at": "2026-12-04T17:04:15.594891+00:00",
     "headline": "تراكم النفايات في أحياء تعز عقب منع وصول شاحنات النظافة للمقلب الرئيسي",
     "body": "تشهد أحياء وشوارع مدينة تعز تكدسا كبيرا للنفايات عقب منع شاحنات النظافة من الوصول إلى المقلب المخصص لتجميع المخلفات. وحذر سكان ومراقبون محليون من كارثة صحية وبيئية قد تعصف بالمدينة جراء استمرار عرقلة نقل القمامة وتراكمها قرب المناطق السكنية.",
@@ -7,8 +24,13 @@
     "post_type": "map_reel",
     "voice_id": "zariyah",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 4,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 4
+    },
+    "metrics_updated_at": "2026-12-04T23:45:42.709906+00:00",
     "article_title": "مشهد صادم في تعز.. القمامة تتكدس وسط الأحياء وتنذر بكارثة صحية وبيئية",
     "article_url": "https://crater-sky.com/posts/245091",
     "article_source": "كريتر سكاي",
@@ -41,8 +63,13 @@
     "post_type": "standard_reel",
     "voice_id": "adam",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 7,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 7
+    },
+    "metrics_updated_at": "2026-12-04T23:45:42.709906+00:00",
     "article_title": "الحو ثيون ينشئون ساتراً على طريق صنمات صبر المسراخ جنوبي تعز",
     "article_url": "https://crater-sky.com/posts/245079",
     "article_source": "كريتر سكاي",
@@ -76,12 +103,12 @@
     "voice_id": "maryam",
     "scope": "taiz",
     "metrics": {
-      "reactions": 3,
+      "reactions": 9,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 3
+      "engagement_score": 9
     },
-    "metrics_updated_at": "2026-12-04T15:01:33.407840+00:00",
+    "metrics_updated_at": "2026-12-04T23:45:42.709906+00:00",
     "article_title": "عاجل :كمين في جبهة الأقروض بتعز يستهدف طقمًا تابعًا للحوثيين ويوقع قتلى وجرحى(صورة)",
     "article_url": "https://crater-sky.com/posts/245063",
     "article_source": "كريتر سكاي",
@@ -1821,22 +1848,5 @@
     "post_id": "1370905119430971_122135385897463181",
     "photo_id": "122135385879463181",
     "post_url": "https://www.facebook.com/1370905119430971_122135385897463181"
-  },
-  {
-    "published_at": "2026-11-16T20:17:23.507728+00:00",
-    "headline": "الأجهزة الأمنية في تعز تضبط امرأتين للاشتباه بتورطهما في خلية تابعة للمليشيا",
-    "body": "يا جماعة الخير حتى الحريم ما سلموا من التجنيد والابتزاز! الأجهزة الأمنية في تعز ضبطت امرأتين للاشتباه بتورطهما مع خلايا المليشيا بعد تحر ميداني. يعني بدل ما يفتحوا الطرقات ويرحموا المواطن المسكين رايحين يجندوا ويشغلوا خلايا! الله المستعان بس. تتوقعوا متى بيخلصنا الله من هذه الحركات والأساليب؟",
-    "category": "أمن",
-    "post_type": "text_satire",
-    "voice_id": "",
-    "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
-    "article_title": "الأمن في تعز يضبط امرأتين للاشتباه بعملهما ضمن خلية لمليشيا الحوثي",
-    "article_url": "https://www.almashhad.news/news/507051",
-    "article_source": "المشهد اليمني",
-    "post_id": "1370905119430971_122135334729463181",
-    "photo_id": "1370905119430971_122135334729463181",
-    "post_url": "https://www.facebook.com/1370905119430971_122135334729463181"
   }
 ]
