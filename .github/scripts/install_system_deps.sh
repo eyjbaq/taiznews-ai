@@ -13,6 +13,7 @@ PACKAGES=(
 # Executables can be overridden to support isolated testing.
 APT_GET="${APT_GET:-apt-get}"
 DPKG="${DPKG:-dpkg}"
+DPKG_QUERY="${DPKG_QUERY:-dpkg-query}"
 SUDO="${SUDO:-sudo}"
 TIMEOUT_BIN="${TIMEOUT_BIN:-timeout}"
 PGREP="${PGREP:-pgrep}"
@@ -24,7 +25,7 @@ FFPROBE="${FFPROBE:-ffprobe}"
 
 # Per-operation limits, in seconds.
 UPDATE_TIMEOUT=120
-DOWNLOAD_TIMEOUT=300
+DOWNLOAD_TIMEOUT=220
 INSTALL_TIMEOUT=180
 RECOVERY_TIMEOUT=120
 VERIFY_COMMAND_TIMEOUT=8
@@ -34,8 +35,8 @@ DOWNLOAD_ATTEMPTS=2
 KILL_AFTER=5
 PROCESS_WAIT_SECONDS=5
 
-# 21.5-minute internal deadline, leaving a margin inside the 22-minute step.
-DEADLINE_SECONDS=1290
+# 21-minute internal deadline, leaving 60 seconds inside the 22-minute step.
+DEADLINE_SECONDS=1260
 
 APT_OPTIONS=(
   -o Acquire::Retries=5
@@ -66,6 +67,8 @@ die() {
 
 write_summary() {
   local rc="$1"
+  local line
+  local content_line
 
   [[ -n "${GITHUB_STEP_SUMMARY:-}" ]] || return 0
   [[ -w "$GITHUB_STEP_SUMMARY" ]] || return 0
@@ -75,9 +78,16 @@ write_summary() {
     printf -- '- Result: `%s`\n' "$([[ "$rc" -eq 0 ]] && printf 'success' || printf 'failure')"
     printf -- '- Exit code: `%s`\n' "$rc"
     printf -- '- Reason: %s\n\n' "$EXIT_REASON"
-    printf '```text\n'
-    printf '%s\n' "${SUMMARY_LINES[@]}"
-    printf '```\n'
+    printf '~~~~\n'
+
+    for line in "${SUMMARY_LINES[@]}"; do
+      while IFS= read -r content_line; do
+        [[ "$content_line" == '~~~~'* ]] && continue
+        printf '%s\n' "$content_line"
+      done <<< "$line"
+    done
+
+    printf '~~~~\n'
   } >> "$GITHUB_STEP_SUMMARY" || true
 }
 
@@ -85,6 +95,10 @@ on_exit() {
   local rc="$1"
   trap - EXIT
   set +e
+
+  if (( rc != 0 )) && [[ "$EXIT_REASON" == "Completed" ]]; then
+    EXIT_REASON="Unexpected failure (exit $rc)"
+  fi
 
   log "Script finished with exit code $rc."
   write_summary "$rc"
@@ -338,6 +352,8 @@ verify_installation() {
   local pillow_output=""
   local ffmpeg_version
   local ffprobe_version
+  local package
+  local package_status
 
   log "Verifying installed packages and FFmpeg capabilities."
 
@@ -351,6 +367,24 @@ verify_installation() {
   if [[ -n "${audit_output//[[:space:]]/}" ]]; then
     die "Final dpkg audit is not clean: $audit_output"
   fi
+
+  # Verify the actual installation state of every requested package.
+  for package in "${PACKAGES[@]}"; do
+    if package_status=$(capture_timed "$VERIFY_COMMAND_TIMEOUT" \
+        "dpkg-query status: $package" \
+        "$DPKG_QUERY" -W '-f=${db:Status-Abbrev}' "$package"); then
+      :
+    else
+      rc=$?
+      die "dpkg-query failed for package '$package' (exit $rc)."
+    fi
+
+    if [[ "$package_status" != "ii " ]]; then
+      die "Package '$package' is not fully installed (status: '$package_status')."
+    fi
+
+    log "Package installed: $package."
+  done
 
   if ! command -v "$FFMPEG" >/dev/null 2>&1; then
     die "FFmpeg executable not found in PATH: $FFMPEG"
@@ -436,19 +470,43 @@ main() {
   log "Packages: ${PACKAGES[*]}"
   log "Internal deadline: ${DEADLINE_SECONDS}s."
 
-  # Update: one attempt only.
-  if ensure_budget 1275 "apt-get update"; then
+  # Update: at most two attempts, including the first attempt.
+  # Reserve 250s for both update attempts and 990s for all remaining stages.
+  if ensure_budget 1230 "apt-get update and remaining installation"; then
     :
   else
     die "Insufficient time budget before apt-get update."
   fi
 
-  if apt_update; then
-    :
-  else
-    rc=$?
-    die "apt-get update failed (exit $rc)."
-  fi
+  for attempt in 1 2; do
+    log "apt-get update attempt $attempt/2."
+
+    if apt_update; then
+      break
+    else
+      rc=$?
+      log "apt-get update attempt $attempt failed (exit $rc)."
+
+      if check_no_package_processes; then
+        :
+      else
+        die "Cannot safely retry apt-get update: package-manager processes remain or could not be inspected."
+      fi
+
+      if (( attempt == 2 )); then
+        die "apt-get update failed after 2 attempts (last exit $rc)."
+      fi
+
+      # Reserve one more update attempt (125s) plus all downstream work (990s).
+      if ensure_budget 1115 "second apt-get update attempt and remaining installation"; then
+        :
+      else
+        die "Insufficient time budget for the second apt-get update attempt."
+      fi
+
+      log "apt-get update failure is retryable; preparing the second attempt."
+    fi
+  done
 
   # Download-only: timeout and ordinary failures are both retryable.
   # No packages are unpacked or configured during this phase.
@@ -496,7 +554,7 @@ main() {
   (( download_succeeded == 1 )) || die "Package download did not complete."
 
   # Initial local installation.
-  if ensure_budget 525 "initial local installation and possible recovery"; then
+  if ensure_budget 540 "initial local installation and possible recovery"; then
     :
   else
     die "Insufficient time budget before package installation."
@@ -507,14 +565,14 @@ main() {
   else
     rc=$?
 
-    # Installation timeouts are deliberately fail-fast.
-    if (( rc == 124 || rc == 137 )); then
-      die "Package installation timed out (exit $rc); refusing dpkg recovery."
+    # Installation timeouts and signal terminations are deliberately fail-fast.
+    if (( rc == 124 || rc > 128 )); then
+      die "Package installation timed out or was signal-terminated (exit $rc); refusing dpkg recovery."
     fi
 
     log "Package installation failed normally (exit $rc); checking recovery safety."
 
-    if ensure_budget 345 "dpkg recovery, one installation retry, and verification"; then
+    if ensure_budget 355 "dpkg recovery, one installation retry, and verification"; then
       :
     else
       die "Insufficient time budget for safe package recovery."
@@ -533,7 +591,7 @@ main() {
       die "dpkg recovery failed (exit $rc)."
     fi
 
-    if ensure_budget 225 "single local installation retry and verification"; then
+    if ensure_budget 230 "single local installation retry and verification"; then
       :
     else
       die "Insufficient time budget for the single installation retry."
@@ -544,8 +602,8 @@ main() {
     else
       rc=$?
 
-      if (( rc == 124 || rc == 137 )); then
-        die "Package installation retry timed out (exit $rc); no further recovery."
+      if (( rc == 124 || rc > 128 )); then
+        die "Package installation retry timed out or was signal-terminated (exit $rc); no further recovery."
       fi
 
       die "Package installation retry failed (exit $rc); no further recovery."
