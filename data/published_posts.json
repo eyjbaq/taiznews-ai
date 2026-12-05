@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-05T07:13:43.917922+00:00",
+    "headline": "أزمة غاز منزلي خانقة تفاقم معاناة السكان في مدينة تعز",
+    "body": "تشهد مدينة تعز أزمة حادة في مادة الغاز المنزلي جراء شح الكميات المتوفرة واحتجاز شاحنات الإمداد على الطرق المؤدية إلى المدينة مما تسبب بتشكل طوابير طويلة وارتفاع أسعار الأسطوانات وتزايد المعاناة اليومية للأسر.",
+    "category": "خدمات",
+    "post_type": "photo_card",
+    "voice_id": "",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "أزمة غاز خانقة تضرب مدينة تعز",
+    "article_url": "https://crater-sky.com/posts/245130",
+    "article_source": "كريتر سكاي",
+    "post_id": "1370905119430971_122139755487463181",
+    "photo_id": "122139755469463181",
+    "post_url": "https://www.facebook.com/1370905119430971_122139755487463181"
+  },
+  {
     "published_at": "2026-12-04T23:46:50.982684+00:00",
     "headline": "إصابة 6 مدنيين بينهم أطفال ونساء جراء استهداف طال أحياء سكنية في تعز",
     "body": "أصيب ستة مدنيين بينهم ثلاثة أطفال وامرأتان جراء استهداف طال مناطق سكنية في مدينة تعز ومديرية صبر الموادم. وأفادت مصادر محلية بأن الاستهداف طال حي شارع الثلاثين بمدينة تعز وعزلة كحلان بمديرية صبر الموادم ما أسفر عن وقوع إصابات في صفوف المدنيين ووقوع خسائر في الممتلكات.",
@@ -7,8 +24,13 @@
     "post_type": "standard_reel",
     "voice_id": "maryam",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 6,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 6
+    },
+    "metrics_updated_at": "2026-12-05T07:13:11.010827+00:00",
     "article_title": "قصف حوثي يخلّف 6 جرحى بينهم أطفال ونساء في تعز",
     "article_url": "https://www.yemenmonitor.com/Details/ArtMID/908/ArticleID/189889?utm_source=rss&utm_medium=rss&utm_campaign=%25d9%2582%25d8%25b5%25d9%2581-%25d8%25ad%25d9%2588%25d8%25ab%25d9%258a-%25d9%258a%25d8%25ae%25d9%2584%25d9%2591%25d9%2581-6-%25d8%25ac%25d8%25b1%25d8%25ad%25d9%2589-%25d8%25a8%25d9%258a%25d9%2586%25d9%2587%25d9%2585-%25d8%25a3%25d8%25b7%25d9%2581%25d8%25a7%25d9%2584-%25d9%2588%25d9%2586%25d8%25b3%25d8%25a7%25d8%25a1",
     "article_source": "يمن مونيتور",
@@ -25,12 +47,12 @@
     "voice_id": "zariyah",
     "scope": "taiz",
     "metrics": {
-      "reactions": 4,
+      "reactions": 5,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 4
+      "engagement_score": 5
     },
-    "metrics_updated_at": "2026-12-04T23:45:42.709906+00:00",
+    "metrics_updated_at": "2026-12-05T07:13:11.010827+00:00",
     "article_title": "مشهد صادم في تعز.. القمامة تتكدس وسط الأحياء وتنذر بكارثة صحية وبيئية",
     "article_url": "https://crater-sky.com/posts/245091",
     "article_source": "كريتر سكاي",
@@ -64,12 +86,12 @@
     "voice_id": "adam",
     "scope": "taiz",
     "metrics": {
-      "reactions": 7,
+      "reactions": 9,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 7
+      "engagement_score": 9
     },
-    "metrics_updated_at": "2026-12-04T23:45:42.709906+00:00",
+    "metrics_updated_at": "2026-12-05T07:13:11.010827+00:00",
     "article_title": "الحو ثيون ينشئون ساتراً على طريق صنمات صبر المسراخ جنوبي تعز",
     "article_url": "https://crater-sky.com/posts/245079",
     "article_source": "كريتر سكاي",
@@ -1831,22 +1853,5 @@
     "post_id": "1370905119430971_122135394525463181",
     "photo_id": "122135394507463181",
     "post_url": "https://www.facebook.com/1370905119430971_122135394525463181"
-  },
-  {
-    "published_at": "2026-11-17T02:39:15.218439+00:00",
-    "headline": "ضربات جوية تستهدف مواقع للجماعة في محيط الأقروض جنوبي تعز",
-    "body": "شهدت جبهات محافظة تعز تطورات ميدانية إثر تنفيذ ضربات جوية استهدفت مواقع تابعة للجماعة في محيط منطقة الأقروض جنوبي المحافظة. وأفادت مصادر ميدانية بتكثيف التحليق في أجواء المحافظة، بالتزامن مع رصد تحركات ميدانية في محيط منطقتي كحلان والأقروض، وتبادل الاستهداف المدفعي بالجبهة الغربية قبل عودة الهدوء الحذر.",
-    "category": "أمن",
-    "post_type": "photo_card",
-    "voice_id": "",
-    "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
-    "article_title": "غارة جوية تستهدف مواقع للحو ثيين في محيط الأقروض وسط تحشيدات جنوبي تعز",
-    "article_url": "https://crater-sky.com/posts/243707",
-    "article_source": "كريتر سكاي",
-    "post_id": "1370905119430971_122135385897463181",
-    "photo_id": "122135385879463181",
-    "post_url": "https://www.facebook.com/1370905119430971_122135385897463181"
   }
 ]
