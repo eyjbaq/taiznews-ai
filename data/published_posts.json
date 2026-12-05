@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-05T23:11:02.746807+00:00",
+    "headline": "إصابة سائق سيارة إسعاف إثر استهداف بنيران مباشرة في مديرية صبر الموادم بتعز",
+    "body": "تعرضت سيارة إسعاف لاستهداف بنيران مباشرة من مسلحي الجماعة في مديرية صبر الموادم جنوب شرقي محافظة تعز مما أدى إلى إصابة سائقها في حادثة هي الثانية خلال ساعات. وأفادت مصادر محلية بأن مسلحي الجماعة المتمركزين في محيط المنطقة أطلقوا النار بشكل مباشر على سيارة الإسعاف في قرية النجادة بمديرية صبر الموادم أثناء أدائها مهام إنسانية لإسعاف مدنيين مما أسفر عن إصابة السائق وإلحاق أضرار مادية بهيكل المركبة.",
+    "category": "أمن",
+    "post_type": "standard_reel",
+    "voice_id": "adam",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "للمرة الثانية خلال ساعات.. قناصة الحوثي تستهدف إسعافاً وتصيب سائقها في تعز",
+    "article_url": "https://www.yemenmonitor.com/Details/ArtMID/908/ArticleID/189993?utm_source=rss&utm_medium=rss&utm_campaign=%25d9%2584%25d9%2584%25d9%2585%25d8%25b1%25d8%25a9-%25d8%25a7%25d9%2584%25d8%25ab%25d8%25a7%25d9%2586%25d9%258a%25d8%25a9-%25d8%25ae%25d9%2584%25d8%25a7%25d9%2584-%25d8%25b3%25d8%25a7%25d8%25b9%25d8%25a7%25d8%25aa-%25d9%2582%25d9%2586%25d8%25a7%25d8%25b5%25d8%25a9-%25d8%25a7%25d9%2584%25d8%25ad%25d9%2588%25d8%25ab%25d9%258a",
+    "article_source": "يمن مونيتور",
+    "post_id": "1990339065276536",
+    "photo_id": "1990339065276536",
+    "post_url": "https://www.facebook.com/reel/1990339065276536"
+  },
+  {
     "published_at": "2026-12-05T17:04:02.909763+00:00",
     "headline": "ضربة جوية تستهدف تجمعاً لمسلحي الجماعة في محيط مفرق جبل حبشي غربي تعز",
     "body": "أعلن محور تعز العسكري استهداف تجمع لمسلحي الجماعة بضربة جوية في محيط مفرق جبل حبشي غربي محافظة تعز. وأوضحت المصادر الميدانية أن الضربات طالت التجمع في المنطقة وسط استمرار التوتر العسكري على الامتداد الغربي للمحافظة.",
@@ -7,8 +24,13 @@
     "post_type": "map_reel",
     "voice_id": "zariyah",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 49,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 49
+    },
+    "metrics_updated_at": "2026-12-05T23:06:22.679005+00:00",
     "article_title": "عاجل: غارة جوية تضرب تجمعاً للحو ثي في جبل حبشي",
     "article_url": "https://crater-sky.com/posts/245180",
     "article_source": "كريتر سكاي",
@@ -41,8 +63,13 @@
     "post_type": "standard_reel",
     "voice_id": "saleh",
     "scope": "yemen_trend",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 22,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 22
+    },
+    "metrics_updated_at": "2026-12-05T23:06:22.679005+00:00",
     "article_title": "التحالف يطلق عملية \"رد عسكري حازم\" ضد الحوثيين بعد الهجوم على ميناء فرسان السعودي",
     "article_url": "https://www.bbc.com/arabic/articles/c6zxv7en29r8o?at_medium=RSS&at_campaign=rss",
     "article_source": "BBC عربي",
@@ -76,12 +103,12 @@
     "voice_id": "adam",
     "scope": "taiz",
     "metrics": {
-      "reactions": 10,
+      "reactions": 16,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 10
+      "engagement_score": 16
     },
-    "metrics_updated_at": "2026-12-05T15:01:35.636128+00:00",
+    "metrics_updated_at": "2026-12-05T23:06:22.679005+00:00",
     "article_title": "عاجل :غارتان جويتان تستهدفان مواقع للحو ثيين في مديرية مقبنة",
     "article_url": "https://crater-sky.com/posts/245138",
     "article_source": "كريتر سكاي",
@@ -1831,22 +1858,5 @@
     "post_id": "1370905119430971_122135879991463181",
     "photo_id": "122135879973463181",
     "post_url": "https://www.facebook.com/1370905119430971_122135879991463181"
-  },
-  {
-    "published_at": "2026-11-18T21:19:38.121142+00:00",
-    "headline": "تخصيص مستشفيات حكومية بتعز لعلاج الجرحى مجاناً بعد تراجع الدعم الدولي",
-    "body": "أقرت اللجنة الطبية المشتركة للطوارئ في محافظة تعز تقديم الخدمات الطبية والعلاجية مجاناً للجرحى في عدد من المستشفيات الحكومية بالمدينة. وأوضحت السلطات الصحية أن القرار يهدف إلى تفعيل قدرات المستشفيات العامة وتخفيف الأعباء عن المصابين عقب تراجع الدعم الخارجي وتوقف تدخلات المنظمات المانحة في المستشفيات الخاصة.",
-    "category": "صحة",
-    "post_type": "photo_card",
-    "voice_id": "",
-    "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
-    "article_title": "تعز تخصص مستشفيات حكومية لعلاج الجرحى مجاناً بعد توقف دعم المانحين",
-    "article_url": "https://www.yemenmonitor.com/Details/ArtMID/908/ArticleID/188277?utm_source=rss&utm_medium=rss&utm_campaign=%25d8%25aa%25d8%25b9%25d8%25b2-%25d8%25aa%25d8%25ae%25d8%25b5%25d8%25b5-%25d9%2585%25d8%25b3%25d8%25aa%25d8%25b4%25d9%2581%25d9%258a%25d8%25a7%25d8%25aa-%25d8%25ad%25d9%2583%25d9%2588%25d9%2585%25d9%258a%25d8%25a9-%25d9%2584%25d8%25b9%25d9%2584%25d8%25a7%25d8%25ac-%25d8%25a7%25d9%2584%25d8%25ac%25d8%25b1%25d8%25ad%25d9%2589",
-    "article_source": "يمن مونيتور",
-    "post_id": "1370905119430971_122135818521463181",
-    "photo_id": "122135818503463181",
-    "post_url": "https://www.facebook.com/1370905119430971_122135818521463181"
   }
 ]
