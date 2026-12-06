@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-06T23:12:19.489899+00:00",
+    "headline": "ضربات جوية تدمر عربة عسكرية وتجهيزات مسلحة غربي تعز",
+    "body": "دمرت ضربات جوية اليوم عربة عسكرية وطقما يحمل سلاحا متوسطا لمسلحي الجماعة في تبة الضنين غربي مدينة تعز. وأفادت مصادر ميدانية بأن الاستهداف طال مواقع تمركز الجماعة غرب المحافظة ما أسفر عن تدمير الآليات العسكرية وتجهيزاتها الميدانية بالكامل.",
+    "category": "أمن",
+    "post_type": "standard_reel",
+    "voice_id": "saleh",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "عاجل: تدمير طقم يحمل سلاحاً متوسطاً وعربة حو ثية في تعز",
+    "article_url": "https://crater-sky.com/posts/245280",
+    "article_source": "كريتر سكاي",
+    "post_id": "29561575803498393",
+    "photo_id": "29561575803498393",
+    "post_url": "https://www.facebook.com/reel/29561575803498393"
+  },
+  {
     "published_at": "2026-12-06T17:04:28.213869+00:00",
     "headline": "سقوط قيادي ميداني بارز للجماعة في مواجهات بجبهة الضباب غرب تعز",
     "body": "أفادت مصادر ميدانية بسقوط القيادي الميداني البارز في الجماعة علي مقبل المكلي خلال مواجهات عسكرية شهدتها جبهة الضباب غربي محافظة تعز.",
@@ -7,8 +24,13 @@
     "post_type": "map_reel",
     "voice_id": "adam",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 11,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 11
+    },
+    "metrics_updated_at": "2026-12-06T23:10:49.996079+00:00",
     "article_title": "مقتل قيادي ميداني بارز في مليشيا الحوثي بجبهة الضباب غرب تعز",
     "article_url": "https://www.almashhad.news/news/511540",
     "article_source": "المشهد اليمني",
@@ -41,8 +63,13 @@
     "post_type": "standard_reel",
     "voice_id": "maryam",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 9,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 9
+    },
+    "metrics_updated_at": "2026-12-06T23:10:49.996079+00:00",
     "article_title": "نداء استغاثة عاجل من أهالي قرية النجادة بتعز",
     "article_url": "https://crater-sky.com/posts/245255",
     "article_source": "كريتر سكاي",
@@ -76,12 +103,12 @@
     "voice_id": "ali",
     "scope": "taiz",
     "metrics": {
-      "reactions": 5,
+      "reactions": 8,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 5
+      "engagement_score": 8
     },
-    "metrics_updated_at": "2026-12-06T13:05:14.842660+00:00",
+    "metrics_updated_at": "2026-12-06T23:10:49.996079+00:00",
     "article_title": "غارات على صنعاء والبيضاء وتعز والتحالف يعترض 3 مسيرات بالرياض",
     "article_url": "https://www.aljazeera.net/news/2026/12/6/%d8%ba%d8%a7%d8%b1%d8%a7%d8%aa-%d8%b9%d9%84%d9%89-%d8%b5%d9%86%d8%b9%d8%a7%d8%a1-%d9%88%d8%a7%d9%84%d8%a8%d9%8a%d8%b6%d8%a7%d8%a1-%d9%88%d8%aa%d8%b9%d8%b2?traffic_source=rss",
     "article_source": "الجزيرة (اليمن)",
@@ -1841,22 +1868,5 @@
     "post_id": "1370905119430971_122136374271463181",
     "photo_id": "122136374253463181",
     "post_url": "https://www.facebook.com/1370905119430971_122136374271463181"
-  },
-  {
-    "published_at": "2026-11-21T01:19:51.866945+00:00",
-    "headline": "ضربات جوية تستهدف مواقع في التربة ومنطقة قدس جنوبي تعز",
-    "body": "أفادت مصادر محلية بتعرض مواقع في مدينة التربة ومنطقة قدس بمديرية المواسط جنوبي محافظة تعز لضربات جوية متفرقة. وأوضحت المصادر أن الضربات وقعت في ساعة مبكرة، وسط متابعة ميدانية للوقوف على حجم الأضرار والتداعيات في المنطقة.",
-    "category": "أمن",
-    "post_type": "standard_reel",
-    "voice_id": "saleh",
-    "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
-    "article_title": "غارات جوية تستهدف مدينة التربة ومنطقة قدس جنوبي تعز",
-    "article_url": "https://crater-sky.com/posts/244002",
-    "article_source": "كريتر سكاي",
-    "post_id": "1134984485947353",
-    "photo_id": "1134984485947353",
-    "post_url": "https://www.facebook.com/reel/1134984485947353"
   }
 ]
