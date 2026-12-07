@@ -1,8 +1,8 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-07T07:36:03.026364+00:00",
-  "last_sync_at": "2026-12-07T07:36:00.309662+00:00",
+  "updated_at": "2026-12-07T11:01:39.951811+00:00",
+  "last_sync_at": "2026-12-07T11:01:38.305912+00:00",
   "total_posts_analyzed": 39,
   "daily_caps": {
     "max_daily_reels": 6,
@@ -29,13 +29,13 @@
       "count": 18,
       "total_engagement": 264,
       "avg_engagement": 9.86,
-      "weight": 0.75
+      "weight": 0.77
     },
     "map_reel": {
       "count": 21,
       "total_engagement": 439,
-      "avg_engagement": 19.91,
-      "weight": 1.25
+      "avg_engagement": 15.74,
+      "weight": 1.23
     }
   },
   "category_performance": {
@@ -48,8 +48,8 @@
     "أمن": {
       "count": 32,
       "total_engagement": 648,
-      "avg_engagement": 15.34,
-      "weight": 1.25
+      "avg_engagement": 12.77,
+      "weight": 1.235
     },
     "خدمات": {
       "count": 2,
@@ -98,7 +98,7 @@
     "ali": {
       "count": 9,
       "total_engagement": 77,
-      "avg_engagement": 6.65,
+      "avg_engagement": 7.12,
       "weight": 0.75
     },
     "zariyah": {
@@ -154,7 +154,7 @@
     "14": {
       "count": 11,
       "total_engagement": 208,
-      "avg_engagement": 9.6,
+      "avg_engagement": 9.04,
       "weight": 1.0
     },
     "18": {
@@ -236,5 +236,5 @@
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 39 منشوراً | أفضل صيغة: map_reel (متوسط 19.9) | أعلى تصنيف تفاعلاً: عاجل (22.0) | أفضل صوت: zariyah (52.2)"
+  "learnings_summary": "تم تحليل 39 منشوراً | أفضل صيغة: map_reel (متوسط 15.7) | أعلى تصنيف تفاعلاً: عاجل (22.0) | أفضل صوت: zariyah (52.2)"
 }
