@@ -24,8 +24,13 @@
     "post_type": "map_reel",
     "voice_id": "zariyah",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 3,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 3
+    },
+    "metrics_updated_at": "2026-12-07T15:01:30.357114+00:00",
     "article_title": "هيئة الأدوية في تعز تدين قصف حي الأدوية وتطالب بتحقيق عاجل ومحاسبة قيادات الحوثيين",
     "article_url": "https://www.almashhad.news/news/511655",
     "article_source": "المشهد اليمني",
@@ -59,12 +64,12 @@
     "voice_id": "saleh",
     "scope": "taiz",
     "metrics": {
-      "reactions": 4,
+      "reactions": 5,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 4
+      "engagement_score": 5
     },
-    "metrics_updated_at": "2026-12-07T07:36:00.309662+00:00",
+    "metrics_updated_at": "2026-12-07T15:01:30.357114+00:00",
     "article_title": "عاجل: تدمير طقم يحمل سلاحاً متوسطاً وعربة حو ثية في تعز",
     "article_url": "https://crater-sky.com/posts/245280",
     "article_source": "كريتر سكاي",
@@ -81,12 +86,12 @@
     "voice_id": "adam",
     "scope": "taiz",
     "metrics": {
-      "reactions": 12,
+      "reactions": 14,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 12
+      "engagement_score": 14
     },
-    "metrics_updated_at": "2026-12-07T07:36:00.309662+00:00",
+    "metrics_updated_at": "2026-12-07T15:01:30.357114+00:00",
     "article_title": "مقتل قيادي ميداني بارز في مليشيا الحوثي بجبهة الضباب غرب تعز",
     "article_url": "https://www.almashhad.news/news/511540",
     "article_source": "المشهد اليمني",
