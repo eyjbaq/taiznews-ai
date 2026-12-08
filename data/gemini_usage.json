@@ -19,16 +19,16 @@
     "usage_count": 0,
     "daily_limit": 20,
     "first_request_at": null,
-    "exhausted_at": "2026-12-07T15:04:05.596987+00:00",
-    "exhausted_reason": "404 Model Not Found"
+    "exhausted_at": null,
+    "exhausted_reason": null
   },
   "gemini-3.5-flash-lite": {
-    "usage_count": 2,
+    "usage_count": 1,
     "daily_limit": 500,
-    "first_request_at": "2026-12-07T13:03:53.177921+00:00",
+    "first_request_at": "2026-12-08T15:04:17.279446+00:00",
     "exhausted_at": null,
     "exhausted_reason": null,
-    "last_request_at": "2026-12-08T07:33:30.044858+00:00"
+    "last_request_at": "2026-12-08T15:04:17.279446+00:00"
   },
   "gemini-3.1-flash-lite": {
     "usage_count": 0,
@@ -57,14 +57,14 @@
     "usage_count": 0,
     "daily_limit": 500,
     "first_request_at": null,
-    "exhausted_at": "2026-12-07T15:04:05.718355+00:00",
-    "exhausted_reason": "404 Model Not Found"
+    "exhausted_at": null,
+    "exhausted_reason": null
   },
   "gemini-2.0-flash": {
     "usage_count": 0,
     "daily_limit": 20,
     "first_request_at": null,
-    "exhausted_at": "2026-12-07T15:04:05.774542+00:00",
-    "exhausted_reason": "404 Model Not Found"
+    "exhausted_at": null,
+    "exhausted_reason": null
   }
 }
