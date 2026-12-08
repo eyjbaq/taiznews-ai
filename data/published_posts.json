@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-08T11:05:49.496237+00:00",
+    "headline": "طائرة مسيرة تستهدف سيارة إسعاف وتعرض حياة المرضى للخطر في تعز",
+    "body": "استهدفت طائرة مسيرة تابعة للجماعة سيارة إسعاف في مدينة تعز، ما أدى إلى تضرر المركبة الخادمة للمرضى والجرحى. وأفادت مصادر محلية بأن هذا الاستهداف المباشر يهدد وسائل الإنقاذ الطبية ويزيد من مخاطر تعرض الطواقم الصحية والمدنيين للخطر في المحافظة.",
+    "category": "أمن",
+    "post_type": "map_reel",
+    "voice_id": "ali",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "جريمة حوثية جديدة في تعز.. طائرة مسيرة تستهدف سيارة إسعاف",
+    "article_url": "https://www.almashhad.news/news/511832",
+    "article_source": "المشهد اليمني",
+    "post_id": "1224168733606777",
+    "photo_id": "1224168733606777",
+    "post_url": "https://www.facebook.com/reel/1224168733606777"
+  },
+  {
     "published_at": "2026-12-08T07:33:41.484371+00:00",
     "headline": "ضربات جوية تستهدف مواقع وتجهيزات عسكرية غربي تعز",
     "body": "نفذ الطيران الحربي سلسلة ضربات جوية استهدفت مواقع وتجهيزات عسكرية تابعة لقوات الجماعة في مدينة المخا غربي محافظة تعز، وسط تحليق مكثف في الأجواء.",
@@ -130,7 +147,7 @@
       "shares": 0,
       "engagement_score": 17
     },
-    "metrics_updated_at": "2026-12-07T21:39:39.655262+00:00",
+    "metrics_updated_at": "2026-12-08T11:02:19.116025+00:00",
     "article_title": "مقتل قيادي ميداني بارز في مليشيا الحوثي بجبهة الضباب غرب تعز",
     "article_url": "https://www.almashhad.news/news/511540",
     "article_source": "المشهد اليمني",
@@ -1851,27 +1868,5 @@
     "post_id": "1370905119430971_122136446019463181",
     "photo_id": "122136445989463181",
     "post_url": "https://www.facebook.com/1370905119430971_122136446019463181"
-  },
-  {
-    "published_at": "2026-11-21T08:13:00.786052+00:00",
-    "headline": "ضربات جوية تستهدف ميناء المخا غربي محافظة تعز",
-    "body": "أفادت مصادر محلية بتعرض ميناء المخا الواقع غربي محافظة تعز لضربات جوية متتالية وسط توتر ميداني متصاعد في السواحل الغربية.",
-    "category": "أمن",
-    "post_type": "map_reel",
-    "voice_id": "maryam",
-    "scope": "taiz",
-    "metrics": {
-      "reactions": 12,
-      "comments": 0,
-      "shares": 0,
-      "engagement_score": 12
-    },
-    "metrics_updated_at": "2026-11-21T17:02:01.000308+00:00",
-    "article_title": "عاجل | الحوثيين: غارة على ميناء المخا في محافظة تعز على البحر الأحمر غربي اليمن",
-    "article_url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE90VjVfbHFES003aW9rZ1Qtb08xUmFSaWhFVlFwYW5xVUlMbzZNNmZtVEZXSW0zOHFvWGRWVU12UTJRc3c?oc=5",
-    "article_source": "جوجل نيوز (اليمن)",
-    "post_id": "1016086297520678",
-    "photo_id": "1016086297520678",
-    "post_url": "https://www.facebook.com/reel/1016086297520678"
   }
 ]

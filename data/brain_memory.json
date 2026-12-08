@@ -1,8 +1,8 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-08T07:30:54.635068+00:00",
-  "last_sync_at": "2026-12-08T07:30:51.599736+00:00",
+  "updated_at": "2026-12-08T11:02:20.717207+00:00",
+  "last_sync_at": "2026-12-08T11:02:19.116025+00:00",
   "total_posts_analyzed": 41,
   "daily_caps": {
     "max_daily_reels": 6,
@@ -29,13 +29,13 @@
       "count": 19,
       "total_engagement": 272,
       "avg_engagement": 6.58,
-      "weight": 0.86
+      "weight": 0.75
     },
     "map_reel": {
       "count": 22,
       "total_engagement": 447,
-      "avg_engagement": 8.72,
-      "weight": 1.14
+      "avg_engagement": 11.62,
+      "weight": 1.25
     }
   },
   "category_performance": {
@@ -48,8 +48,8 @@
     "أمن": {
       "count": 34,
       "total_engagement": 663,
-      "avg_engagement": 6.34,
-      "weight": 0.75
+      "avg_engagement": 10.07,
+      "weight": 0.987
     },
     "خدمات": {
       "count": 2,
@@ -73,21 +73,21 @@
       "count": 2,
       "total_engagement": 13,
       "avg_engagement": 8.31,
-      "weight": 0.879
+      "weight": 0.815
     }
   },
   "voice_performance": {
     "adam": {
       "count": 5,
       "total_engagement": 76,
-      "avg_engagement": 11.06,
-      "weight": 1.054
+      "avg_engagement": 13.14,
+      "weight": 1.204
     },
     "maryam": {
       "count": 9,
       "total_engagement": 117,
       "avg_engagement": 10.61,
-      "weight": 1.011
+      "weight": 0.972
     },
     "saleh": {
       "count": 9,
@@ -172,7 +172,7 @@
     "20": {
       "count": 7,
       "total_engagement": 177,
-      "avg_engagement": 21.23,
+      "avg_engagement": 19.75,
       "weight": 1.0
     },
     "21": {
@@ -236,5 +236,5 @@
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 41 منشوراً | أفضل صيغة: map_reel (متوسط 8.7) | أعلى تصنيف تفاعلاً: عاجل (22.0) | أفضل صوت: zariyah (16.5)"
+  "learnings_summary": "تم تحليل 41 منشوراً | أفضل صيغة: map_reel (متوسط 11.6) | أعلى تصنيف تفاعلاً: عاجل (22.0) | أفضل صوت: zariyah (16.5)"
 }
