@@ -64,11 +64,11 @@
       "state": "ok"
     },
     "فرانس 24": {
-      "first_failed_at": null,
-      "last_error": null,
-      "last_http_status": 200,
+      "first_failed_at": "2026-12-09T13:01:27Z",
+      "last_error": "http_error",
+      "last_http_status": 403,
       "last_ok_at": "2026-12-03T11:01:43Z",
-      "state": "ok"
+      "state": "failing"
     },
     "كريتر سكاي": {
       "first_failed_at": null,
