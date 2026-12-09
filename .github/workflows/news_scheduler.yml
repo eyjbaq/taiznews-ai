@@ -8,6 +8,11 @@ on:
         required: false
         type: boolean
         default: false
+      run_weekly_performance_report:
+        description: "Run read-only weekly performance report from stored history"
+        required: false
+        type: boolean
+        default: false
 
   schedule:
     - cron: '0 * * * *' # يعمل تلقائياً كل ساعة بقيادة العقل المركزي
@@ -21,6 +26,7 @@ concurrency:
 
 jobs:
   run-newsroom:
+    if: github.event_name != 'workflow_dispatch' || inputs.run_weekly_performance_report != true
     name: Collect, Edit, Render & Publish
     runs-on: ubuntu-latest
 
@@ -102,3 +108,22 @@ jobs:
           git config --global user.email "bot@taiznews.ai"
           git add data/*.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: sync brain memory & published history [skip ci]" && git pull --rebase --autostash && git push)
+
+  run-weekly-performance-report:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_weekly_performance_report == true
+    name: Read-only Weekly Performance Report
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate read-only weekly performance report
+        run: |
+          python -m app.diagnostics.weekly_performance
