@@ -36,18 +36,18 @@
       "state": "ok"
     },
     "جوجل نيوز (اليمن)": {
+      "first_failed_at": "2026-12-10T17:01:46Z",
+      "last_error": "http_error",
+      "last_http_status": 429,
+      "last_ok_at": "2026-12-10T15:01:53Z",
+      "state": "failing"
+    },
+    "جوجل نيوز (تعز)": {
       "first_failed_at": null,
       "last_error": null,
       "last_http_status": 200,
-      "last_ok_at": "2026-12-10T15:01:53Z",
+      "last_ok_at": "2026-12-10T17:01:46Z",
       "state": "ok"
-    },
-    "جوجل نيوز (تعز)": {
-      "first_failed_at": "2026-12-10T15:01:53Z",
-      "last_error": "http_error",
-      "last_http_status": 429,
-      "last_ok_at": "2026-12-10T13:01:54Z",
-      "state": "failing"
     },
     "سبأ نت": {
       "first_failed_at": "2026-12-02T08:41:06Z",
