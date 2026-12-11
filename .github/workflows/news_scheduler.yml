@@ -28,7 +28,7 @@ jobs:
   run-newsroom:
     if: github.event_name != 'workflow_dispatch' || inputs.run_weekly_performance_report != true
     name: Collect, Edit, Render & Publish
-    runs-on: ubuntu-24.04 # مثبت: تشغيل ubuntu-latest على 26.04 افتقد فهارس APT يوم 10 ديسمبر 2026
+    runs-on: ubuntu-24.04 # تثبيت الإصدار بعد فشل APT في العثور على الحزم المطلوبة يوم 10 ديسمبر 2026
 
     timeout-minutes: 25
 
@@ -112,7 +112,7 @@ jobs:
   run-weekly-performance-report:
     if: github.event_name == 'workflow_dispatch' && inputs.run_weekly_performance_report == true
     name: Read-only Weekly Performance Report
-    runs-on: ubuntu-24.04 # مثبت: تشغيل ubuntu-latest على 26.04 افتقد فهارس APT يوم 10 ديسمبر 2026
+    runs-on: ubuntu-24.04 # تثبيت الإصدار بعد فشل APT في العثور على الحزم المطلوبة يوم 10 ديسمبر 2026
     permissions:
       contents: read
     steps:
