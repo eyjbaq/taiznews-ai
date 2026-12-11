@@ -43,11 +43,11 @@
       "state": "ok"
     },
     "جوجل نيوز (تعز)": {
-      "first_failed_at": "2026-12-11T17:05:20Z",
-      "last_error": "http_error",
-      "last_http_status": 429,
-      "last_ok_at": "2026-12-11T13:03:48Z",
-      "state": "failing"
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-11T20:40:23Z",
+      "state": "ok"
     },
     "سبأ نت": {
       "first_failed_at": "2026-12-02T08:41:06Z",
@@ -78,11 +78,11 @@
       "state": "ok"
     },
     "يمن مونيتور": {
-      "first_failed_at": null,
-      "last_error": null,
-      "last_http_status": 200,
+      "first_failed_at": "2026-12-11T20:40:23Z",
+      "last_error": "http_error",
+      "last_http_status": 403,
       "last_ok_at": "2026-12-02T08:41:06Z",
-      "state": "ok"
+      "state": "failing"
     }
   },
   "version": 1
