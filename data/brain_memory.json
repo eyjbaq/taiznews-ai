@@ -1,8 +1,8 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-11T20:40:22.816284+00:00",
-  "last_sync_at": "2026-12-11T20:40:20.530854+00:00",
+  "updated_at": "2026-12-12T10:57:32.806036+00:00",
+  "last_sync_at": "2026-12-12T10:57:31.119618+00:00",
   "total_posts_analyzed": 46,
   "daily_caps": {
     "max_daily_reels": 6,
@@ -28,22 +28,22 @@
     "standard_reel": {
       "count": 21,
       "total_engagement": 287,
-      "avg_engagement": 5.25,
+      "avg_engagement": 4.81,
       "weight": 0.75
     },
     "map_reel": {
       "count": 25,
-      "total_engagement": 485,
-      "avg_engagement": 10.6,
+      "total_engagement": 493,
+      "avg_engagement": 11.44,
       "weight": 1.25
     }
   },
   "category_performance": {
     "عاجل": {
       "count": 3,
-      "total_engagement": 31,
-      "avg_engagement": 8.88,
-      "weight": 1.042
+      "total_engagement": 39,
+      "avg_engagement": 8.11,
+      "weight": 0.97
     },
     "أمن": {
       "count": 37,
@@ -73,26 +73,26 @@
       "count": 2,
       "total_engagement": 14,
       "avg_engagement": 9.95,
-      "weight": 1.168
+      "weight": 1.19
     }
   },
   "voice_performance": {
     "adam": {
       "count": 7,
-      "total_engagement": 93,
-      "avg_engagement": 8.22,
-      "weight": 0.883
+      "total_engagement": 101,
+      "avg_engagement": 9.89,
+      "weight": 1.033
     },
     "maryam": {
       "count": 10,
       "total_engagement": 126,
       "avg_engagement": 8.95,
-      "weight": 0.962
+      "weight": 0.935
     },
     "saleh": {
       "count": 10,
       "total_engagement": 269,
-      "avg_engagement": 4.89,
+      "avg_engagement": 4.58,
       "weight": 0.75
     },
     "ali": {
@@ -154,7 +154,7 @@
     "14": {
       "count": 13,
       "total_engagement": 216,
-      "avg_engagement": 3.73,
+      "avg_engagement": 3.82,
       "weight": 1.0
     },
     "18": {
@@ -171,8 +171,8 @@
     },
     "20": {
       "count": 8,
-      "total_engagement": 182,
-      "avg_engagement": 14.59,
+      "total_engagement": 190,
+      "avg_engagement": 14.03,
       "weight": 1.0
     },
     "21": {
@@ -236,5 +236,5 @@
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 46 منشوراً | أفضل صيغة: map_reel (متوسط 10.6) | أعلى تصنيف تفاعلاً: أمن (13.1) | أفضل صوت: ali (12.3)"
+  "learnings_summary": "تم تحليل 46 منشوراً | أفضل صيغة: map_reel (متوسط 11.4) | أعلى تصنيف تفاعلاً: أمن (13.1) | أفضل صوت: ali (12.3)"
 }
