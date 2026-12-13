@@ -1,8 +1,8 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-13T11:02:17.661215+00:00",
-  "last_sync_at": "2026-12-13T11:02:16.249728+00:00",
+  "updated_at": "2026-12-13T13:02:58.347365+00:00",
+  "last_sync_at": "2026-12-13T13:02:56.029383+00:00",
   "total_posts_analyzed": 48,
   "daily_caps": {
     "max_daily_reels": 6,
@@ -33,29 +33,29 @@
     },
     "map_reel": {
       "count": 25,
-      "total_engagement": 496,
-      "avg_engagement": 13.04,
+      "total_engagement": 497,
+      "avg_engagement": 14.43,
       "weight": 1.25
     }
   },
   "category_performance": {
     "عاجل": {
       "count": 3,
-      "total_engagement": 42,
-      "avg_engagement": 10.87,
+      "total_engagement": 43,
+      "avg_engagement": 13.02,
       "weight": 1.25
     },
     "أمن": {
       "count": 38,
       "total_engagement": 708,
       "avg_engagement": 6.47,
-      "weight": 0.892
+      "weight": 0.842
     },
     "خدمات": {
       "count": 2,
       "total_engagement": 14,
       "avg_engagement": 5.77,
-      "weight": 0.795
+      "weight": 0.751
     },
     "اقتصاد": {
       "count": 3,
@@ -79,15 +79,15 @@
   "voice_performance": {
     "adam": {
       "count": 8,
-      "total_engagement": 106,
-      "avg_engagement": 6.01,
-      "weight": 0.81
+      "total_engagement": 107,
+      "avg_engagement": 9.86,
+      "weight": 1.204
     },
     "maryam": {
       "count": 10,
       "total_engagement": 126,
       "avg_engagement": 8.95,
-      "weight": 1.207
+      "weight": 1.093
     },
     "saleh": {
       "count": 10,
@@ -171,8 +171,8 @@
     },
     "20": {
       "count": 9,
-      "total_engagement": 195,
-      "avg_engagement": 7.15,
+      "total_engagement": 196,
+      "avg_engagement": 10.6,
       "weight": 1.0
     },
     "21": {
@@ -236,5 +236,5 @@
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 48 منشوراً | أفضل صيغة: map_reel (متوسط 13.0) | أعلى تصنيف تفاعلاً: عاجل (10.9) | أفضل صوت: ali (12.3)"
+  "learnings_summary": "تم تحليل 48 منشوراً | أفضل صيغة: map_reel (متوسط 14.4) | أعلى تصنيف تفاعلاً: عاجل (13.0) | أفضل صوت: ali (12.3)"
 }
