@@ -1,8 +1,8 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-13T02:44:08.741738+00:00",
-  "last_sync_at": "2026-12-13T02:44:06.429462+00:00",
+  "updated_at": "2026-12-13T11:02:17.661215+00:00",
+  "last_sync_at": "2026-12-13T11:02:16.249728+00:00",
   "total_posts_analyzed": 48,
   "daily_caps": {
     "max_daily_reels": 6,
@@ -27,8 +27,8 @@
     },
     "standard_reel": {
       "count": 23,
-      "total_engagement": 291,
-      "avg_engagement": 2.75,
+      "total_engagement": 292,
+      "avg_engagement": 2.67,
       "weight": 0.75
     },
     "map_reel": {
@@ -47,20 +47,20 @@
     },
     "أمن": {
       "count": 38,
-      "total_engagement": 707,
-      "avg_engagement": 8.88,
-      "weight": 1.144
+      "total_engagement": 708,
+      "avg_engagement": 6.47,
+      "weight": 0.892
     },
     "خدمات": {
       "count": 2,
       "total_engagement": 14,
       "avg_engagement": 5.77,
-      "weight": 0.75
+      "weight": 0.795
     },
     "اقتصاد": {
       "count": 3,
       "total_engagement": 10,
-      "avg_engagement": 3.33,
+      "avg_engagement": 3.21,
       "weight": 0.75
     },
     "سياسة": {
@@ -79,15 +79,15 @@
   "voice_performance": {
     "adam": {
       "count": 8,
-      "total_engagement": 105,
-      "avg_engagement": 8.17,
-      "weight": 1.01
+      "total_engagement": 106,
+      "avg_engagement": 6.01,
+      "weight": 0.81
     },
     "maryam": {
       "count": 10,
       "total_engagement": 126,
       "avg_engagement": 8.95,
-      "weight": 1.107
+      "weight": 1.207
     },
     "saleh": {
       "count": 10,
@@ -104,8 +104,8 @@
     "zariyah": {
       "count": 10,
       "total_engagement": 188,
-      "avg_engagement": 6.4,
-      "weight": 0.791
+      "avg_engagement": 5.21,
+      "weight": 0.75
     }
   },
   "hourly_engagement": {
@@ -148,7 +148,7 @@
     "13": {
       "count": 1,
       "total_engagement": 3,
-      "avg_engagement": 1.7,
+      "avg_engagement": 2.15,
       "weight": 1.0
     },
     "14": {
@@ -171,8 +171,8 @@
     },
     "20": {
       "count": 9,
-      "total_engagement": 194,
-      "avg_engagement": 9.92,
+      "total_engagement": 195,
+      "avg_engagement": 7.15,
       "weight": 1.0
     },
     "21": {
