@@ -7,8 +7,13 @@
     "post_type": "standard_reel",
     "voice_id": "adam",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 1
+    },
+    "metrics_updated_at": "2026-12-13T02:44:06.429462+00:00",
     "article_title": "عاجل: غارات جوية تستهدف مواقع وتجمعات حو ثية في الجبهة الغربية لمدينة تعز",
     "article_url": "https://crater-sky.com/posts/245751",
     "article_source": "كريتر سكاي",
@@ -76,12 +81,12 @@
     "voice_id": "zariyah",
     "scope": "taiz",
     "metrics": {
-      "reactions": 1,
+      "reactions": 3,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 1
+      "engagement_score": 3
     },
-    "metrics_updated_at": "2026-12-12T13:02:41.893946+00:00",
+    "metrics_updated_at": "2026-12-13T02:44:06.429462+00:00",
     "article_title": "مكتب الصناعة بتعز يحذر من كارثة إنسانية",
     "article_url": "https://crater-sky.com/posts/245723",
     "article_source": "كريتر سكاي",
