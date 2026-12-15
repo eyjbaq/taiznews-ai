@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-15T15:13:00.213064+00:00",
+    "headline": "ضربات جوية تستهدف تحركات الجماعة في الضباب غربي تعز",
+    "body": "شن الطيران الحربي ضربات جوية دقيقة استهدفت تجمعات ومواقع تمركز تابعة للجماعة في منطقة الضباب غربي مدينة تعز. كما طالت الضربات طرق إمداد حيوية تستخدمها الجماعة في تحركاتها الميدانية، في إطار التصعيد العسكري المستمر على جبهات المحافظة.",
+    "category": "أمن",
+    "post_type": "standard_reel",
+    "voice_id": "adam",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "عاجل: غارتان جويتان تستهدفان تجمعات الحو ثيين في الضباب غربي تعز",
+    "article_url": "https://crater-sky.com/posts/245977",
+    "article_source": "كريتر سكاي",
+    "post_id": "3159722311026331",
+    "photo_id": "3159722311026331",
+    "post_url": "https://www.facebook.com/reel/3159722311026331"
+  },
+  {
     "published_at": "2026-12-15T13:02:40.196969+00:00",
     "headline": "وزير الإعلام يكشف بالأرقام التداعيات الإنسانية للحصار على تعز",
     "body": "كشفت إحاطة رسمية لوزير الإعلام عن تداعيات إنسانية وصحية واقتصادية واسعة جراء الحصار الممتد على محافظة تعز. وأوضحت البيانات سقوط 846 ضحية مدنية بينهم نساء وأطفال، إلى جانب خروج 252 مرفقاً صحياً عن الخدمة، وتهديد نحو مليون وستمائة ألف شخص بخطر الجوع الحاد جراء التراجع الكبير في الإمدادات الأساسية والغذائية.",
@@ -24,8 +41,13 @@
     "post_type": "map_reel",
     "voice_id": "ali",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 14,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 14
+    },
+    "metrics_updated_at": "2026-12-15T15:01:33.166711+00:00",
     "article_title": "عاجل :مناشدة عاجلة للصليب الأحمر لإنقاذ جرحى مدنيين محاصرين في قرى جبل صبر بتعز",
     "article_url": "https://crater-sky.com/posts/245957",
     "article_source": "كريتر سكاي",
@@ -1841,22 +1863,5 @@
     "post_id": "1153921073792055",
     "photo_id": "1153921073792055",
     "post_url": "https://www.facebook.com/reel/1153921073792055"
-  },
-  {
-    "published_at": "2026-11-27T13:01:59.584660+00:00",
-    "headline": "محافظ تعز يطالب بضغط دولي عاجل لإلزام الجماعة بفتح الطرق وإنهاء الحصار",
-    "body": "دعا محافظ تعز نبيل شمسان المجتمع الدولي والمنظمات الأممية إلى ممارسة ضغط عاجل على قوات الجماعة لفتح الطرق الرئيسية وإيجاد ممر إنساني آمن ومستدام، مشيرا إلى أن استمرار إغلاق المنافذ ينتهك الحقوق الأساسية ويضاعف المعاناة الإنسانية لأبناء المحافظة.",
-    "category": "محليات",
-    "post_type": "photo_card",
-    "voice_id": "",
-    "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
-    "article_title": "محافظ تعز يدعو إلى ضغط دولي عاجل على الحوثيين لفتح الطرق وإيجاد ممر إنساني آمن ومستدام",
-    "article_url": "https://news.google.com/rss/articles/CBMijAVBVV95cUxORmZzb25lb05oSEJSMGQ5dFlTamVCTHRCTTB4SkRGc2hscDRVWjNXaENyZHBob0ZSQm1xQjRMRW84Y1ZBa3RpSU9WOXhyb1kwUWpidGQ0N2pQS1R1SVFHckJhUVdRSFVuT3ZTenNfZ1VLd0N5N1VnSXY1bmFTcDRHeXQwZmJjaEFtNnpFd1JHenBkbWg4UjctYXhzbVE1TG9IOWt3cUhUUnFBX016S1NnZUxvS2N2S0swOEtuS1Uzb1gzTlhnNnFXUkI1MTJBeUg2R09sZWRpdm1FdHJqS0NBWkFOcXF3TzF2UzQyeWNHQ3hldUZmUGFyT0ZiS3BfS3Y3NjEwS3VoeVJRVDE2bTJyZUs3dUJfbWtlSGVMY1J5TzUycWVMSmVFVkFVenVieXE4QXpQMHl2X2JPUHJ3Zko4QmRpR1NuVTVOcnNhOUt4R24tYUF0Ql90aHhGN3NFZm5lakpKTllJbjctNkZ0TXM0NlYxYU85enFyRGFpLWZOdVNmajZVRzZOVUFQeGJOQ1hwVWpfTDNWeEpZeFJmdmFrTGZ6aUVUNVNsM0haX2ZNTmJONFpQN1N4VUpKUTg2LTNwbGZyLWJ4d0pqdnhiRXFSTDlEUGFGQ1NabGtRSGdkV05udkd5bmlxNkdfam5JYVNSOTYzVmpFaWp0eElKU0dsYVFLcVByZm45N1hHMGxBdFhNMHhJRjBRNUoyYk5Ma29NdXZGWFg2T0ZieG1UeHpRX09uSkJMbmxzclh2S0tWNDBReTlDY3A3RTBxRXRtTmltYWNRVUpUSkhOeWZMZmRxNmZsZ1VHMUdwRUFsUWlyN2k5QlFGSWtUdDhoSEloMHJ1aHNuU0stSTVMbTdt?oc=5",
-    "article_source": "جوجل نيوز (اليمن)",
-    "post_id": "1370905119430971_122137992183463181",
-    "photo_id": "122137992165463181",
-    "post_url": "https://www.facebook.com/1370905119430971_122137992183463181"
   }
 ]

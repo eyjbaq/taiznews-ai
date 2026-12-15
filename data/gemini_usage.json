@@ -1,8 +1,8 @@
 {
   "gemini-3.6-flash": {
-    "usage_count": 4,
+    "usage_count": 0,
     "daily_limit": 20,
-    "first_request_at": "2026-12-14T13:03:27.018234+00:00",
+    "first_request_at": null,
     "exhausted_at": null,
     "exhausted_reason": null,
     "last_request_at": "2026-12-15T13:02:32.279769+00:00"
@@ -31,12 +31,12 @@
     "last_request_at": "2026-12-14T17:09:53.107923+00:00"
   },
   "gemini-3.1-flash-lite": {
-    "usage_count": 0,
+    "usage_count": 1,
     "daily_limit": 500,
-    "first_request_at": null,
+    "first_request_at": "2026-12-15T15:12:17.687514+00:00",
     "exhausted_at": null,
     "exhausted_reason": null,
-    "last_request_at": "2026-12-11T15:04:54.237870+00:00"
+    "last_request_at": "2026-12-15T15:12:17.687514+00:00"
   },
   "gemini-3.8-flash": {
     "usage_count": 1,
