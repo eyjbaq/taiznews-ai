@@ -1,9 +1,9 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-16T12:16:58.187666+00:00",
-  "last_sync_at": "2026-12-16T12:16:55.063930+00:00",
-  "total_posts_analyzed": 53,
+  "updated_at": "2026-12-16T15:01:49.154292+00:00",
+  "last_sync_at": "2026-12-16T15:01:47.374874+00:00",
+  "total_posts_analyzed": 54,
   "daily_caps": {
     "max_daily_reels": 6,
     "max_daily_standard_reels": 3,
@@ -32,9 +32,9 @@
       "weight": 0.75
     },
     "map_reel": {
-      "count": 28,
-      "total_engagement": 610,
-      "avg_engagement": 40.07,
+      "count": 29,
+      "total_engagement": 615,
+      "avg_engagement": 27.8,
       "weight": 1.25
     }
   },
@@ -43,12 +43,12 @@
       "count": 3,
       "total_engagement": 43,
       "avg_engagement": 13.02,
-      "weight": 0.986
+      "weight": 1.005
     },
     "أمن": {
-      "count": 42,
-      "total_engagement": 772,
-      "avg_engagement": 8.59,
+      "count": 43,
+      "total_engagement": 777,
+      "avg_engagement": 7.33,
       "weight": 0.75
     },
     "خدمات": {
@@ -81,13 +81,13 @@
       "count": 10,
       "total_engagement": 139,
       "avg_engagement": 11.49,
-      "weight": 0.75
+      "weight": 0.873
     },
     "maryam": {
       "count": 11,
       "total_engagement": 152,
       "avg_engagement": 18.65,
-      "weight": 1.215
+      "weight": 1.25
     },
     "saleh": {
       "count": 11,
@@ -96,9 +96,9 @@
       "weight": 0.75
     },
     "ali": {
-      "count": 11,
-      "total_engagement": 158,
-      "avg_engagement": 36.11,
+      "count": 12,
+      "total_engagement": 163,
+      "avg_engagement": 25.22,
       "weight": 1.25
     },
     "zariyah": {
@@ -234,7 +234,13 @@
       "total_engagement": 12,
       "avg_engagement": 5.43,
       "weight": 1.0
+    },
+    "15": {
+      "count": 1,
+      "total_engagement": 5,
+      "avg_engagement": 5.0,
+      "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 53 منشوراً | أفضل صيغة: map_reel (متوسط 40.1) | أعلى تصنيف تفاعلاً: مجتمع (35.5) | أفضل صوت: ali (36.1)"
+  "learnings_summary": "تم تحليل 54 منشوراً | أفضل صيغة: map_reel (متوسط 27.8) | أعلى تصنيف تفاعلاً: مجتمع (35.5) | أفضل صوت: ali (25.2)"
 }
