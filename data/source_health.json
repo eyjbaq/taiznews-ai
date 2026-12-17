@@ -36,18 +36,18 @@
       "state": "ok"
     },
     "جوجل نيوز (اليمن)": {
-      "first_failed_at": "2026-12-17T11:01:45Z",
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-17T13:01:46Z",
+      "state": "ok"
+    },
+    "جوجل نيوز (تعز)": {
+      "first_failed_at": "2026-12-17T13:01:46Z",
       "last_error": "http_error",
       "last_http_status": 429,
       "last_ok_at": "2026-12-16T21:38:09Z",
       "state": "failing"
-    },
-    "جوجل نيوز (تعز)": {
-      "first_failed_at": null,
-      "last_error": null,
-      "last_http_status": 200,
-      "last_ok_at": "2026-12-16T21:38:09Z",
-      "state": "ok"
     },
     "سبأ نت": {
       "first_failed_at": "2026-12-02T08:41:06Z",
@@ -64,18 +64,18 @@
       "state": "ok"
     },
     "فرانس 24": {
-      "first_failed_at": "2026-12-17T11:01:45Z",
-      "last_error": "http_error",
-      "last_http_status": 403,
-      "last_ok_at": "2026-12-14T13:01:45Z",
-      "state": "failing"
-    },
-    "كريتر سكاي": {
       "first_failed_at": null,
       "last_error": null,
       "last_http_status": 200,
-      "last_ok_at": "2026-12-07T17:02:07Z",
+      "last_ok_at": "2026-12-17T13:01:46Z",
       "state": "ok"
+    },
+    "كريتر سكاي": {
+      "first_failed_at": "2026-12-17T13:01:46Z",
+      "last_error": "HTTPSConnectionPool(host='crater-sky.com', port=443): Read timed out. (read timeout=15)",
+      "last_http_status": null,
+      "last_ok_at": "2026-12-07T17:02:07Z",
+      "state": "failing"
     },
     "يمن مونيتور": {
       "first_failed_at": "2026-12-11T20:40:23Z",
