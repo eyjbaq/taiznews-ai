@@ -1,9 +1,9 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-16T21:38:08.600021+00:00",
-  "last_sync_at": "2026-12-16T21:38:07.161621+00:00",
-  "total_posts_analyzed": 55,
+  "updated_at": "2026-12-17T02:09:37.905189+00:00",
+  "last_sync_at": "2026-12-17T02:09:35.722542+00:00",
+  "total_posts_analyzed": 56,
   "daily_caps": {
     "max_daily_reels": 6,
     "max_daily_standard_reels": 3,
@@ -32,9 +32,9 @@
       "weight": 0.75
     },
     "map_reel": {
-      "count": 29,
-      "total_engagement": 615,
-      "avg_engagement": 27.8,
+      "count": 30,
+      "total_engagement": 628,
+      "avg_engagement": 22.62,
       "weight": 1.25
     }
   },
@@ -43,12 +43,12 @@
       "count": 3,
       "total_engagement": 43,
       "avg_engagement": 13.02,
-      "weight": 0.991
+      "weight": 0.967
     },
     "أمن": {
-      "count": 44,
-      "total_engagement": 789,
-      "avg_engagement": 8.2,
+      "count": 45,
+      "total_engagement": 802,
+      "avg_engagement": 9.88,
       "weight": 0.75
     },
     "خدمات": {
@@ -81,7 +81,7 @@
       "count": 11,
       "total_engagement": 151,
       "avg_engagement": 9.97,
-      "weight": 0.775
+      "weight": 0.75
     },
     "maryam": {
       "count": 11,
@@ -102,17 +102,17 @@
       "weight": 1.25
     },
     "zariyah": {
-      "count": 10,
-      "total_engagement": 188,
-      "avg_engagement": 5.21,
+      "count": 11,
+      "total_engagement": 201,
+      "avg_engagement": 7.94,
       "weight": 0.75
     }
   },
   "hourly_engagement": {
     "00": {
-      "count": 2,
-      "total_engagement": 36,
-      "avg_engagement": 13.17,
+      "count": 3,
+      "total_engagement": 49,
+      "avg_engagement": 13.11,
       "weight": 1.0
     },
     "06": {
@@ -242,5 +242,5 @@
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 55 منشوراً | أفضل صيغة: map_reel (متوسط 27.8) | أعلى تصنيف تفاعلاً: مجتمع (35.5) | أفضل صوت: ali (25.2)"
+  "learnings_summary": "تم تحليل 56 منشوراً | أفضل صيغة: map_reel (متوسط 22.6) | أعلى تصنيف تفاعلاً: مجتمع (35.5) | أفضل صوت: ali (25.2)"
 }
