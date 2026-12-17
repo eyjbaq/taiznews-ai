@@ -1,8 +1,8 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-17T16:25:07.786069+00:00",
-  "last_sync_at": "2026-12-17T16:25:05.457358+00:00",
+  "updated_at": "2026-12-17T17:01:29.613527+00:00",
+  "last_sync_at": "2026-12-17T17:01:27.257363+00:00",
   "total_posts_analyzed": 57,
   "daily_caps": {
     "max_daily_reels": 6,
@@ -27,15 +27,15 @@
     },
     "standard_reel": {
       "count": 26,
-      "total_engagement": 315,
-      "avg_engagement": 9.18,
-      "weight": 0.75
+      "total_engagement": 316,
+      "avg_engagement": 10.87,
+      "weight": 0.773
     },
     "map_reel": {
       "count": 31,
       "total_engagement": 643,
       "avg_engagement": 17.27,
-      "weight": 1.25
+      "weight": 1.227
     }
   },
   "category_performance": {
@@ -47,9 +47,9 @@
     },
     "أمن": {
       "count": 46,
-      "total_engagement": 818,
-      "avg_engagement": 13.92,
-      "weight": 0.975
+      "total_engagement": 819,
+      "avg_engagement": 13.95,
+      "weight": 0.977
     },
     "خدمات": {
       "count": 2,
@@ -79,9 +79,9 @@
   "voice_performance": {
     "adam": {
       "count": 12,
-      "total_engagement": 161,
-      "avg_engagement": 10.32,
-      "weight": 0.75
+      "total_engagement": 162,
+      "avg_engagement": 11.61,
+      "weight": 0.78
     },
     "maryam": {
       "count": 11,
@@ -105,7 +105,7 @@
       "count": 11,
       "total_engagement": 207,
       "avg_engagement": 13.64,
-      "weight": 0.933
+      "weight": 0.917
     }
   },
   "hourly_engagement": {
@@ -159,8 +159,8 @@
     },
     "18": {
       "count": 7,
-      "total_engagement": 94,
-      "avg_engagement": 9.59,
+      "total_engagement": 95,
+      "avg_engagement": 11.13,
       "weight": 1.0
     },
     "19": {
