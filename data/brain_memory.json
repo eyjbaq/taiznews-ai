@@ -1,9 +1,9 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-18T15:01:20.970326+00:00",
-  "last_sync_at": "2026-12-18T15:01:19.232703+00:00",
-  "total_posts_analyzed": 60,
+  "updated_at": "2026-12-18T17:01:32.424082+00:00",
+  "last_sync_at": "2026-12-18T17:01:28.982659+00:00",
+  "total_posts_analyzed": 61,
   "daily_caps": {
     "max_daily_reels": 6,
     "max_daily_standard_reels": 3,
@@ -32,9 +32,9 @@
       "weight": 0.75
     },
     "map_reel": {
-      "count": 32,
-      "total_engagement": 740,
-      "avg_engagement": 32.66,
+      "count": 33,
+      "total_engagement": 765,
+      "avg_engagement": 29.98,
       "weight": 1.25
     }
   },
@@ -43,12 +43,12 @@
       "count": 3,
       "total_engagement": 43,
       "avg_engagement": 13.02,
-      "weight": 1.064
+      "weight": 1.097
     },
     "أمن": {
-      "count": 47,
-      "total_engagement": 902,
-      "avg_engagement": 30.25,
+      "count": 48,
+      "total_engagement": 927,
+      "avg_engagement": 28.41,
       "weight": 1.25
     },
     "خدمات": {
@@ -73,21 +73,21 @@
       "count": 5,
       "total_engagement": 93,
       "avg_engagement": 8.94,
-      "weight": 0.75
+      "weight": 0.753
     }
   },
   "voice_performance": {
     "adam": {
-      "count": 12,
-      "total_engagement": 240,
-      "avg_engagement": 42.87,
+      "count": 13,
+      "total_engagement": 265,
+      "avg_engagement": 36.62,
       "weight": 1.25
     },
     "maryam": {
       "count": 12,
       "total_engagement": 171,
       "avg_engagement": 15.08,
-      "weight": 0.786
+      "weight": 0.84
     },
     "saleh": {
       "count": 12,
@@ -218,9 +218,9 @@
       "weight": 1.0
     },
     "17": {
-      "count": 1,
-      "total_engagement": 7,
-      "avg_engagement": 4.86,
+      "count": 2,
+      "total_engagement": 32,
+      "avg_engagement": 11.91,
       "weight": 1.0
     },
     "04": {
@@ -242,5 +242,5 @@
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 60 منشوراً | أفضل صيغة: map_reel (متوسط 32.7) | أعلى تصنيف تفاعلاً: أمن (30.2) | أفضل صوت: adam (42.9)"
+  "learnings_summary": "تم تحليل 61 منشوراً | أفضل صيغة: map_reel (متوسط 30.0) | أعلى تصنيف تفاعلاً: أمن (28.4) | أفضل صوت: adam (36.6)"
 }
