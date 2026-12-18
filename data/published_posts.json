@@ -7,8 +7,13 @@
     "post_type": "map_reel",
     "voice_id": "maryam",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 7,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 7
+    },
+    "metrics_updated_at": "2026-12-18T01:20:28.218852+00:00",
     "article_title": "كارثة إنسانية تلوح في جبل صبر.. مئات الأسر محاصرة والحو ثيون يمنعون نزوح المدنيين",
     "article_url": "https://crater-sky.com/posts/246162",
     "article_source": "كريتر سكاي",
