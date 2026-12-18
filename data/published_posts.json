@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-18T23:33:31.037774+00:00",
+    "headline": "تعرض سيارة إسعاف لاستهداف بطائرة مسيرة وإصابة طاقمها الطبي جنوب تعز",
+    "body": "أفادت مصادر محلية بتعرض سيارة إسعاف لتدمير كامل إثر استهداف بطائرة مسيرة تابعة للجماعة في مديرية صبر الموادم جنوب محافظة تعز. وأوضحت المصادر أن الحادث أسفر عن تعرض أفراد الطاقم الطبي لإصابات مختلفة أثناء أدائهم واجبهم الإنساني في المنطقة.",
+    "category": "أمن",
+    "post_type": "standard_reel",
+    "voice_id": "saleh",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "مسيرة حوثية تدمر سيارة إسعاف جنوب تعز.. والطاقم الطبي في مرمى الاستهداف",
+    "article_url": "https://www.almashhad.news/news/513468",
+    "article_source": "المشهد اليمني",
+    "post_id": "1467061075508665",
+    "photo_id": "1467061075508665",
+    "post_url": "https://www.facebook.com/reel/1467061075508665"
+  },
+  {
     "published_at": "2026-12-18T19:42:09.518671+00:00",
     "headline": "ضربات جوية تستهدف مواقع عسكرية غرب وشمال غرب مدينة تعز",
     "body": "أفادت مصادر محلية بتعرض مواقع وتجمعات عسكرية تابعة لمسلحي الجماعة لضربات جوية في جبهات غرب وشمال غرب مدينة تعز. وأوضحت المصادر أن الضربات طالت مواقع عسكرية في منطقتي حذران وميلات بمديرية الضباب إضافة إلى مواقع في تبة المدرجات.",
@@ -7,8 +24,13 @@
     "post_type": "map_reel",
     "voice_id": "maryam",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 10,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 10
+    },
+    "metrics_updated_at": "2026-12-18T23:30:22.719876+00:00",
     "article_title": "عاجل: الطيران الحربي يشن 4 غارات على تجمعات ومواقع الحو ثي غرب وشمال غرب تعز",
     "article_url": "https://crater-sky.com/posts/246216",
     "article_source": "كريتر سكاي",
@@ -64,12 +86,12 @@
     "voice_id": "adam",
     "scope": "taiz",
     "metrics": {
-      "reactions": 25,
+      "reactions": 192,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 25
+      "engagement_score": 192
     },
-    "metrics_updated_at": "2026-12-18T17:01:28.982659+00:00",
+    "metrics_updated_at": "2026-12-18T23:30:22.719876+00:00",
     "article_title": "عاجل: اشتباكات محتدمة في العريش والكريفات بين الجيش والحو ثيين",
     "article_url": "https://crater-sky.com/posts/246202",
     "article_source": "كريتر سكاي",
@@ -103,12 +125,12 @@
     "voice_id": "zariyah",
     "scope": "taiz",
     "metrics": {
-      "reactions": 5,
+      "reactions": 6,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 5
+      "engagement_score": 6
     },
-    "metrics_updated_at": "2026-12-18T14:54:03.512057+00:00",
+    "metrics_updated_at": "2026-12-18T23:30:22.719876+00:00",
     "article_title": "اشتباكات متواصلة غربي تعز.. شاهد عيان يكشف تطورات المواجهات وقصفاً حوثياً يستهدف منازل المدنيين",
     "article_url": "https://crater-sky.com/posts/246188",
     "article_source": "كريتر سكاي",
@@ -1871,22 +1893,5 @@
     "post_id": "1358612109628268",
     "photo_id": "1358612109628268",
     "post_url": "https://www.facebook.com/reel/1358612109628268"
-  },
-  {
-    "published_at": "2026-12-01T10:37:47.842001+00:00",
-    "headline": "60 يوما من الحصار والقصف.. نداء حقوقي عاجل لإنقاذ المدنيين في تعز",
-    "body": "أطلقت الشبكة اليمنية للحقوق والحريات نداء عاجلا للمجتمع الدولي ومفوضية الأمم المتحدة السامية لحقوق الإنسان، للتدخل الفوري لحماية المدنيين في مدينة تعز جراء استمرار الحصار والقصف المستمر على الأحياء السكنية منذ 60 يوما، وسط ظروف إنسانية وصحية بالغة التعقيد تعاني منها المستشفيات والمرافق الخدمية.",
-    "category": "حقوق الإنسان",
-    "post_type": "photo_card",
-    "voice_id": "",
-    "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
-    "article_title": "60 يومًا من الحصار والقصف.. نداء حقوقي لإنقاذ تعز",
-    "article_url": "https://www.yemenmonitor.com/Details/ArtMID/908/ArticleID/189532?utm_source=rss&utm_medium=rss&utm_campaign=60-%25d9%258a%25d9%2588%25d9%2585%25d9%258b%25d8%25a7-%25d9%2585%25d9%2586-%25d8%25a7%25d9%2584%25d8%25ad%25d8%25b5%25d8%25a7%25d8%25b1-%25d9%2588%25d8%25a7%25d9%2584%25d9%2582%25d8%25b5%25d9%2581-%25d9%2586%25d8%25af%25d8%25a7%25d8%25a1-%25d8%25ad%25d9%2582%25d9%2588%25d9%2582%25d9%258a-%25d9%2584%25d8%25a5%25d9%2586",
-    "article_source": "يمن مونيتور",
-    "post_id": "1370905119430971_122138880099463181",
-    "photo_id": "122138880081463181",
-    "post_url": "https://www.facebook.com/1370905119430971_122138880099463181"
   }
 ]
