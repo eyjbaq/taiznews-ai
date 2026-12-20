@@ -1,8 +1,8 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-19T22:54:37.389120+00:00",
-  "last_sync_at": "2026-12-19T22:54:34.742863+00:00",
+  "updated_at": "2026-12-20T01:46:24.487177+00:00",
+  "last_sync_at": "2026-12-20T01:46:21.981279+00:00",
   "total_posts_analyzed": 67,
   "daily_caps": {
     "max_daily_reels": 6,
@@ -27,8 +27,8 @@
     },
     "standard_reel": {
       "count": 31,
-      "total_engagement": 337,
-      "avg_engagement": 4.44,
+      "total_engagement": 338,
+      "avg_engagement": 6.04,
       "weight": 0.75
     },
     "map_reel": {
@@ -71,16 +71,16 @@
     },
     "مجتمع": {
       "count": 7,
-      "total_engagement": 105,
-      "avg_engagement": 7.49,
-      "weight": 0.75
+      "total_engagement": 106,
+      "avg_engagement": 8.02,
+      "weight": 0.776
     }
   },
   "voice_performance": {
     "adam": {
       "count": 14,
-      "total_engagement": 440,
-      "avg_engagement": 61.95,
+      "total_engagement": 441,
+      "avg_engagement": 43.42,
       "weight": 1.25
     },
     "maryam": {
@@ -105,7 +105,7 @@
       "count": 13,
       "total_engagement": 238,
       "avg_engagement": 14.6,
-      "weight": 0.75
+      "weight": 0.818
     }
   },
   "hourly_engagement": {
@@ -159,8 +159,8 @@
     },
     "18": {
       "count": 9,
-      "total_engagement": 104,
-      "avg_engagement": 5.26,
+      "total_engagement": 105,
+      "avg_engagement": 6.57,
       "weight": 1.0
     },
     "19": {
@@ -248,5 +248,5 @@
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 67 منشوراً | أفضل صيغة: map_reel (متوسط 35.4) | أعلى تصنيف تفاعلاً: أمن (21.7) | أفضل صوت: adam (62.0)"
+  "learnings_summary": "تم تحليل 67 منشوراً | أفضل صيغة: map_reel (متوسط 35.4) | أعلى تصنيف تفاعلاً: أمن (21.7) | أفضل صوت: adam (43.4)"
 }
