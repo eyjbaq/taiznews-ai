@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-21T05:02:49.389736+00:00",
+    "headline": "اليمن يدعو الأمم المتحدة إلى تحرك عاجل لإنهاء الحصار على تعز",
+    "body": "دعت الحكومة اليمنية منسق الشؤون الإنسانية للأمم المتحدة إلى اتخاذ خطوات عاجلة لإنهاء الحصار المستمر على محافظة تعز، مؤكدة أن المعاناة الإنسانية تتفاقم وتطال حياة أكثر من مليون وستمئة ألف مدني محاصرين داخل المدينة.",
+    "category": "محليات",
+    "post_type": "photo_card",
+    "voice_id": "",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "اليمن تدعو الأمم المتحدة إلى تحرك عاجل لإنهاء الحصار الحوثي على تعز وإنقاذ أكثر من 1.6 مليون مدني",
+    "article_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9fUWxSOVN4alJmT0NVVERCdDhfZ0lNYmV4czBROUVNM1B4SklmNmFXTC1OQUhnY3I3S0ZHLW8zS0RfZTMwLWJn?oc=5",
+    "article_source": "جوجل نيوز (اليمن)",
+    "post_id": "1370905119430971_122143231521463181",
+    "photo_id": "122143231503463181",
+    "post_url": "https://www.facebook.com/1370905119430971_122143231521463181"
+  },
+  {
     "published_at": "2026-12-20T23:20:48.591905+00:00",
     "headline": "القوات الحكومية تحبط هجومين لقوات الجماعة في جبهتي شرق تعز وصبر",
     "body": "أعلنت قوات محور تعز، مسنودة بالمقاومة الشعبية، كسر هجومين شنتهما قوات الجماعة في الجبهة الشرقية لمدينة تعز وجبهة صبر جنوبي المحافظة، مؤكدة تكبيد الجماعة خسائر بشرية ومادية كبيرة وسط تصدي مستمر في مختلف الجبهات.",
@@ -7,8 +24,13 @@
     "post_type": "standard_reel",
     "voice_id": "maryam",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 3,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 3
+    },
+    "metrics_updated_at": "2026-12-21T05:01:22.128748+00:00",
     "article_title": "عاجل: قوات الجيش تكسر هجومين حو ثيين في جبهتي شرق تعز وصبر",
     "article_url": "https://crater-sky.com/posts/246382",
     "article_source": "كريتر سكاي",
@@ -47,12 +69,12 @@
     "voice_id": "adam",
     "scope": "taiz",
     "metrics": {
-      "reactions": 4,
+      "reactions": 6,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 4
+      "engagement_score": 6
     },
-    "metrics_updated_at": "2026-12-20T19:12:27.296521+00:00",
+    "metrics_updated_at": "2026-12-21T05:01:22.128748+00:00",
     "article_title": "عاجل: قوات الجيش والمقاومة تحبط هجوماً حو ثياً عنيفاً شرق مدينة تعز",
     "article_url": "https://crater-sky.com/posts/246361",
     "article_source": "كريتر سكاي",
@@ -69,12 +91,12 @@
     "voice_id": "zariyah",
     "scope": "taiz",
     "metrics": {
-      "reactions": 20,
+      "reactions": 26,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 20
+      "engagement_score": 26
     },
-    "metrics_updated_at": "2026-12-20T19:12:27.296521+00:00",
+    "metrics_updated_at": "2026-12-21T05:01:22.128748+00:00",
     "article_title": "عاجل: غارتان جويتان تستهدفان تجمعاً للحو ثي في الوازعية",
     "article_url": "https://crater-sky.com/posts/246355",
     "article_source": "كريتر سكاي",
@@ -1886,27 +1908,5 @@
     "post_id": "1585642246919295",
     "photo_id": "1585642246919295",
     "post_url": "https://www.facebook.com/reel/1585642246919295"
-  },
-  {
-    "published_at": "2026-12-04T17:04:15.594891+00:00",
-    "headline": "تراكم النفايات في أحياء تعز عقب منع وصول شاحنات النظافة للمقلب الرئيسي",
-    "body": "تشهد أحياء وشوارع مدينة تعز تكدسا كبيرا للنفايات عقب منع شاحنات النظافة من الوصول إلى المقلب المخصص لتجميع المخلفات. وحذر سكان ومراقبون محليون من كارثة صحية وبيئية قد تعصف بالمدينة جراء استمرار عرقلة نقل القمامة وتراكمها قرب المناطق السكنية.",
-    "category": "خدمات",
-    "post_type": "map_reel",
-    "voice_id": "zariyah",
-    "scope": "taiz",
-    "metrics": {
-      "reactions": 5,
-      "comments": 0,
-      "shares": 0,
-      "engagement_score": 5
-    },
-    "metrics_updated_at": "2026-12-05T15:01:35.636128+00:00",
-    "article_title": "مشهد صادم في تعز.. القمامة تتكدس وسط الأحياء وتنذر بكارثة صحية وبيئية",
-    "article_url": "https://crater-sky.com/posts/245091",
-    "article_source": "كريتر سكاي",
-    "post_id": "1877637266574023",
-    "photo_id": "1877637266574023",
-    "post_url": "https://www.facebook.com/reel/1877637266574023"
   }
 ]
