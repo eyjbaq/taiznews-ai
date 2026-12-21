@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-21T13:03:03.269990+00:00",
+    "headline": "تضحية لا تُنسى.. تعز تودع ثلاثة أشقاء ارتقوا في ميدان الشرف",
+    "body": "شيعت مدينة تعز جثامين ثلاثة أشقاء من أسرة واحدة، ارتقوا خلال المواجهات الأخيرة في جبهة أبعر، بينما لا يزال شقيقهم الرابع يتلقى العلاج إثر إصابة بليغة في الرأس. هذه التضحية الجسيمة تعكس حجم الصمود الذي تقدمه الأسر في تعز دفاعاً عن مدينتهم.",
+    "category": "محليات",
+    "post_type": "photo_card",
+    "voice_id": "",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "أربعة إخوة من بيت واحد.. ثلاثة شهداء وجريح في تعز",
+    "article_url": "https://crater-sky.com/posts/246424",
+    "article_source": "كريتر سكاي",
+    "post_id": "1370905119430971_122143301943463181",
+    "photo_id": "122143301925463181",
+    "post_url": "https://www.facebook.com/1370905119430971_122143301943463181"
+  },
+  {
     "published_at": "2026-12-21T11:04:07.290346+00:00",
     "headline": "احتجاز شحنات غذائية جنوبي تعز يهدد بتلفها بعد تعطيل لأيام",
     "body": "حذر سائقو شاحنات محتجزة لدى مسلحي الجماعة في منطقة القريشة بالتربة جنوبي تعز، من تلف شحنات بضائع معظمها مواد غذائية، بعد احتجازها لأيام طويلة في ظل معاناة مستمرة للمواطنين.",
@@ -42,12 +59,12 @@
     "voice_id": "maryam",
     "scope": "taiz",
     "metrics": {
-      "reactions": 3,
+      "reactions": 9,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 3
+      "engagement_score": 9
     },
-    "metrics_updated_at": "2026-12-21T05:01:22.128748+00:00",
+    "metrics_updated_at": "2026-12-21T13:01:27.469742+00:00",
     "article_title": "عاجل: قوات الجيش تكسر هجومين حو ثيين في جبهتي شرق تعز وصبر",
     "article_url": "https://crater-sky.com/posts/246382",
     "article_source": "كريتر سكاي",
@@ -86,12 +103,12 @@
     "voice_id": "adam",
     "scope": "taiz",
     "metrics": {
-      "reactions": 6,
+      "reactions": 7,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 6
+      "engagement_score": 7
     },
-    "metrics_updated_at": "2026-12-21T05:01:22.128748+00:00",
+    "metrics_updated_at": "2026-12-21T13:01:27.469742+00:00",
     "article_title": "عاجل: قوات الجيش والمقاومة تحبط هجوماً حو ثياً عنيفاً شرق مدينة تعز",
     "article_url": "https://crater-sky.com/posts/246361",
     "article_source": "كريتر سكاي",
@@ -108,12 +125,12 @@
     "voice_id": "zariyah",
     "scope": "taiz",
     "metrics": {
-      "reactions": 26,
+      "reactions": 29,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 26
+      "engagement_score": 29
     },
-    "metrics_updated_at": "2026-12-21T05:01:22.128748+00:00",
+    "metrics_updated_at": "2026-12-21T13:01:27.469742+00:00",
     "article_title": "عاجل: غارتان جويتان تستهدفان تجمعاً للحو ثي في الوازعية",
     "article_url": "https://crater-sky.com/posts/246355",
     "article_source": "كريتر سكاي",
@@ -1886,22 +1903,5 @@
     "post_id": "1176140364930124",
     "photo_id": "1176140364930124",
     "post_url": "https://www.facebook.com/reel/1176140364930124"
-  },
-  {
-    "published_at": "2026-12-05T07:13:43.917922+00:00",
-    "headline": "أزمة غاز منزلي خانقة تفاقم معاناة السكان في مدينة تعز",
-    "body": "تشهد مدينة تعز أزمة حادة في مادة الغاز المنزلي جراء شح الكميات المتوفرة واحتجاز شاحنات الإمداد على الطرق المؤدية إلى المدينة مما تسبب بتشكل طوابير طويلة وارتفاع أسعار الأسطوانات وتزايد المعاناة اليومية للأسر.",
-    "category": "خدمات",
-    "post_type": "photo_card",
-    "voice_id": "",
-    "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
-    "article_title": "أزمة غاز خانقة تضرب مدينة تعز",
-    "article_url": "https://crater-sky.com/posts/245130",
-    "article_source": "كريتر سكاي",
-    "post_id": "1370905119430971_122139755487463181",
-    "photo_id": "122139755469463181",
-    "post_url": "https://www.facebook.com/1370905119430971_122139755487463181"
   }
 ]
