@@ -23,12 +23,12 @@
     "exhausted_reason": "404 Model Not Found"
   },
   "gemini-3.5-flash-lite": {
-    "usage_count": 3,
+    "usage_count": 4,
     "daily_limit": 500,
     "first_request_at": "2026-12-21T17:02:56.198592+00:00",
     "exhausted_at": null,
     "exhausted_reason": null,
-    "last_request_at": "2026-12-22T03:49:34.399749+00:00"
+    "last_request_at": "2026-12-22T11:02:44.534136+00:00"
   },
   "gemini-3.1-flash-lite": {
     "usage_count": 2,
