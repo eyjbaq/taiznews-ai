@@ -1,0 +1,479 @@
+name: APT and FFmpeg Smoke Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apt-smoke-test-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    name: "Smoke test: ${{ matrix.variant }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        variant:
+          - current
+          - no-recommends
+          - split-download
+          - no-raqm
+          - static-ffmpeg
+
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run variant and FFmpeg smoke tests
+        id: run_variant
+        shell: bash
+        continue-on-error: true
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -Eeuo pipefail
+
+          RESULT_DIR="$GITHUB_WORKSPACE/apt-smoke-results"
+          mkdir -p "$RESULT_DIR"
+
+          START_EPOCH=$(date +%s)
+          STATUS="pass"
+          FFMPEG_BIN="ffmpeg"
+          FFPROBE_BIN="ffprobe"
+
+          write_result() {
+            local rc="$1"
+            local end_epoch
+            local duration
+
+            end_epoch=$(date +%s)
+            duration=$((end_epoch - START_EPOCH))
+
+            if (( rc != 0 )); then
+              STATUS="fail"
+            fi
+
+            export RESULT_VARIANT="$VARIANT"
+            export RESULT_STATUS="$STATUS"
+            export RESULT_EXIT_CODE="$rc"
+            export RESULT_DURATION="$duration"
+            export RESULT_DIR
+
+            python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          result = {
+              "variant": os.environ["RESULT_VARIANT"],
+              "status": os.environ["RESULT_STATUS"],
+              "exit_code": int(os.environ["RESULT_EXIT_CODE"]),
+              "duration_seconds": int(os.environ["RESULT_DURATION"]),
+          }
+
+          path = Path(os.environ["RESULT_DIR"]) / f'{result["variant"]}.json'
+          path.write_text(
+              json.dumps(result, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print(f"Result saved: {path}")
+          PY
+          }
+
+          on_exit() {
+            local rc="$?"
+            trap - EXIT
+            set +e
+            write_result "$rc"
+            exit "$rc"
+          }
+          trap on_exit EXIT
+
+          APT_OPTIONS=(
+            -o Acquire::Retries=5
+            -o Acquire::http::Timeout=30
+            -o Acquire::https::Timeout=30
+          )
+
+          PACKAGES=(
+            ffmpeg
+            libraqm-dev
+            libfreetype6-dev
+            libharfbuzz-dev
+            libfribidi-dev
+          )
+
+          apt_update() {
+            sudo timeout --signal=TERM --kill-after=5s 180s \
+              env DEBIAN_FRONTEND=noninteractive \
+              apt-get "${APT_OPTIONS[@]}" update
+          }
+
+          apt_install() {
+            sudo timeout --signal=TERM --kill-after=5s 300s \
+              env DEBIAN_FRONTEND=noninteractive \
+              apt-get "${APT_OPTIONS[@]}" install -y "$@"
+          }
+
+          check_ffmpeg_capabilities() {
+            local encoders filters encoder filter
+
+            "$FFMPEG_BIN" -version
+            "$FFPROBE_BIN" -version
+
+            encoders=$("$FFMPEG_BIN" -hide_banner -encoders 2>&1)
+            filters=$("$FFMPEG_BIN" -hide_banner -filters 2>&1)
+
+            for encoder in libx264 aac libmp3lame qtrle; do
+              if ! grep -Eq "[[:space:]]${encoder}([[:space:]]|$)" <<< "$encoders"; then
+                echo "::error::Required encoder missing: $encoder"
+                return 1
+              fi
+              echo "Encoder available: $encoder"
+            done
+
+            for filter in zoompan amix atempo; do
+              if ! grep -Eq "(^|[[:space:]])${filter}([[:space:]]|$)" <<< "$filters"; then
+                echo "::error::Required filter missing: $filter"
+                return 1
+              fi
+              echo "Filter available: $filter"
+            done
+          }
+
+          run_real_ffmpeg_test() {
+            echo "Running real 2-second FFmpeg encoding tests."
+
+            # H.264 + AAC, exercising zoompan, amix and atempo.
+            "$FFMPEG_BIN" -hide_banner -y \
+              -f lavfi -i "testsrc2=size=320x240:rate=25:duration=2" \
+              -f lavfi -i "sine=frequency=440:sample_rate=44100:duration=2" \
+              -f lavfi -i "sine=frequency=660:sample_rate=44100:duration=2" \
+              -filter_complex \
+                "[0:v]zoompan=z='min(zoom+0.001,1.2)':d=1:s=320x240:fps=25[v];[1:a][2:a]amix=inputs=2:duration=shortest,atempo=1.06[a]" \
+              -map "[v]" -map "[a]" \
+              -t 2 \
+              -c:v libx264 -preset veryfast -pix_fmt yuv420p \
+              -c:a aac \
+              /tmp/apt-smoke-h264-aac.mp4
+
+            # qtrle is a separate video encode: it cannot share the same
+            # video stream with libx264 because each output stream has one codec.
+            "$FFMPEG_BIN" -hide_banner -y \
+              -f lavfi -i "color=c=black:s=320x240:r=25:d=2,format=argb" \
+              -t 2 \
+              -an \
+              -c:v qtrle -pix_fmt argb \
+              /tmp/apt-smoke-qtrle.mov
+
+            test -s /tmp/apt-smoke-h264-aac.mp4
+            test -s /tmp/apt-smoke-qtrle.mov
+
+            "$FFPROBE_BIN" -v error \
+              -show_entries format=duration \
+              -of default=noprint_wrappers=1:nokey=1 \
+              /tmp/apt-smoke-h264-aac.mp4
+
+            "$FFPROBE_BIN" -v error \
+              -show_entries format=duration \
+              -of default=noprint_wrappers=1:nokey=1 \
+              /tmp/apt-smoke-qtrle.mov
+          }
+
+          run_no_raqm_pillow_test() {
+            python -m pip install --user pillow arabic-reshaper python-bidi
+
+            python - <<'PY'
+          import json
+          from pathlib import Path
+
+          from PIL import Image, ImageDraw, ImageFont, features
+          import arabic_reshaper
+          from bidi.algorithm import get_display
+
+          output = Path("apt-smoke-results")
+          output.mkdir(exist_ok=True)
+
+          text = "تعز نيوز - أخبار محلية وخدمات المجتمع"
+          raqm_available = bool(features.check("raqm"))
+
+          font_candidates = [
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+              "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+          ]
+
+          font_path = next((p for p in font_candidates if Path(p).exists()), None)
+          font = ImageFont.truetype(font_path,  thirty :=  thirty if False else  thirty) if False else (
+              ImageFont.truetype(font_path,  thirty :=  thirty if False else  thirty)
+              if False else ImageFont.truetype(font_path,  thirty := 30)
+              if font_path else ImageFont.load_default()
+          )
+
+          def new_image():
+              image = Image.new("RGB", (900, 180), "white")
+              draw = ImageDraw.Draw(image)
+              draw.text((25, 45), "Pillow Arabic rendering test", fill="black", font=font)
+              return image, draw
+
+          if raqm_available:
+              image, draw = new_image()
+              draw.text(
+                  (25, 95),
+                  text,
+                  fill="black",
+                  font=font,
+                  direction="rtl",
+                  language="ar",
+              )
+              image.save(output / "no-raqm-pillow-raqm.png")
+              raqm_image = "no-raqm-pillow-raqm.png"
+          else:
+              # Explicitly label this as native rendering without RAQM.
+              image, draw = new_image()
+              draw.text((25, 95), text, fill="black", font=font)
+              image.save(output / "no-raqm-pillow-native-no-raqm.png")
+              raqm_image = None
+
+          reshaped = get_display(arabic_reshaper.reshape(text))
+          image, draw = new_image()
+          draw.text((25, 95), reshaped, fill="black", font=font)
+          image.save(output / "no-raqm-pillow-reshaper.png")
+
+          report = {
+              "raqm_available": raqm_available,
+              "raqm_image": raqm_image,
+              "reshaper_image": "no-raqm-pillow-reshaper.png",
+              "font_path": font_path or "Pillow default font",
+              "original_text": text,
+          }
+
+          (output / "no-raqm-details.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+          PY
+          }
+
+          case "$VARIANT" in
+            current)
+              echo "Variant: current dependency installation script."
+              test -f .github/scripts/install_system_deps.sh
+              bash .github/scripts/install_system_deps.sh
+              ;;
+
+            no-recommends)
+              echo "Variant: apt install --no-install-recommends."
+              apt_update
+              sudo timeout --signal=TERM --kill-after=5s 300s \
+                env DEBIAN_FRONTEND=noninteractive \
+                apt-get "${APT_OPTIONS[@]}" install \
+                --no-install-recommends -y "${PACKAGES[@]}"
+              ;;
+
+            split-download)
+              echo "Variant: download-only followed by local installation."
+              apt_update
+
+              sudo timeout --signal=TERM --kill-after=5s 300s \
+                env DEBIAN_FRONTEND=noninteractive \
+                apt-get "${APT_OPTIONS[@]}" \
+                install --download-only -y "${PACKAGES[@]}"
+
+              sudo timeout --signal=TERM --kill-after=5s 300s \
+                env DEBIAN_FRONTEND=noninteractive \
+                apt-get "${APT_OPTIONS[@]}" \
+                install --no-download -y "${PACKAGES[@]}"
+              ;;
+
+            no-raqm)
+              echo "Variant: FFmpeg and FreeType only; no Raqm dependencies."
+              apt_update
+              apt_install ffmpeg libfreetype6-dev
+              run_no_raqm_pillow_test
+              ;;
+
+            static-ffmpeg)
+              echo "Variant: John Van Sickle static FFmpeg release."
+
+              STATIC_URL="https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz"
+              CHECKSUM_URL="${STATIC_URL}.md5"
+              STATIC_DIR="/tmp/ffmpeg-static"
+
+              mkdir -p "$STATIC_DIR"
+              cd "$STATIC_DIR"
+
+              curl --fail --location --retry 2 \
+                "$STATIC_URL" -o ffmpeg-release-amd64-static.tar.xz
+
+              # The publisher provides an MD5 sidecar for this archive.
+              curl --fail --location --retry 2 \
+                "$CHECKSUM_URL" -o ffmpeg-release-amd64-static.tar.xz.md5
+
+              md5sum --check ffmpeg-release-amd64-static.tar.xz.md5
+
+              tar -xJf ffmpeg-release-amd64-static.tar.xz
+
+              FFMPEG_BIN=$(find "$STATIC_DIR" -type f -name ffmpeg -perm -u+x -print -quit)
+              FFPROBE_BIN=$(find "$STATIC_DIR" -type f -name ffprobe -perm -u+x -print -quit)
+
+              test -n "$FFMPEG_BIN"
+              test -n "$FFPROBE_BIN"
+
+              "$FFMPEG_BIN" -version
+              "$FFPROBE_BIN" -version
+              ;;
+
+            *)
+              echo "::error::Unknown variant: $VARIANT"
+              exit 2
+              ;;
+          esac
+
+          # Static build paths are absolute; apt variants use PATH.
+          check_ffmpeg_capabilities
+          run_real_ffmpeg_test
+
+          echo "Variant $VARIANT passed."
+
+      - name: Upload per-variant results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apt-smoke-part-${{ matrix.variant }}
+          path: apt-smoke-results/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Preserve variant failure status
+        if: always() && steps.run_variant.outcome == 'failure'
+        shell: bash
+        run: |
+          echo "::error::Variant ${{ matrix.variant }} failed. See its JSON result and logs."
+          exit 1
+
+  collect-results:
+    name: Collect reports and publish one artifact
+    runs-on: ubuntu-latest
+    needs: smoke
+    if: always()
+    timeout-minutes: 10
+
+    steps:
+      - name: Download all variant reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: apt-smoke-part-*
+          path: apt-smoke-collected
+          merge-multiple: true
+
+      - name: Build consolidated JSON and summary
+        id: collect
+        shell: bash
+        env:
+          MATRIX_RESULT: ${{ needs.smoke.result }}
+        run: |
+          set -Eeuo pipefail
+
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path("apt-smoke-collected")
+          root.mkdir(exist_ok=True)
+
+          expected = [
+              "current",
+              "no-recommends",
+              "split-download",
+              "no-raqm",
+              "static-ffmpeg",
+          ]
+
+          results = []
+          for variant in expected:
+              path = root / f"{variant}.json"
+              if path.exists():
+                  results.append(json.loads(path.read_text(encoding="utf-8")))
+              else:
+                  results.append({
+                      "variant": variant,
+                      "status": "missing",
+                      "exit_code": None,
+                      "duration_seconds": None,
+                  })
+
+          report = {
+              "workflow_matrix_result": os.environ["MATRIX_RESULT"],
+              "variants": results,
+          }
+
+          (root / "summary.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+
+          lines = [
+              "## APT / FFmpeg smoke test results",
+              "",
+              "| Variant | Result | Exit code | Duration (s) |",
+              "|---|---:|---:|---:|",
+          ]
+
+          for item in results:
+              lines.append(
+                  f'| {item["variant"]} | {item["status"]} | '
+                  f'{item["exit_code"] if item["exit_code"] is not None else "—"} | '
+                  f'{item["duration_seconds"] if item["duration_seconds"] is not None else "—"} |'
+              )
+
+          lines += [
+              "",
+              f'**Matrix job result:** `{os.environ["MATRIX_RESULT"]}`',
+              "",
+              "The JSON reports and any generated Pillow images are included in the artifact.",
+          ]
+
+          summary = "\n".join(lines) + "\n"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(summary)
+
+          print(summary)
+          PY
+
+      - name: Upload single consolidated artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apt-smoke-test-results
+          path: apt-smoke-collected/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Fail if any variant failed
+        if: always()
+        shell: bash
+        env:
+          MATRIX_RESULT: ${{ needs.smoke.result }}
+        run: |
+          if [[ "$MATRIX_RESULT" != "success" ]]; then
+            echo "::error::One or more smoke-test variants failed or did not complete."
+            exit 1
+          fi
