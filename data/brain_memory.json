@@ -1,9 +1,9 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-22T17:01:28.079134+00:00",
-  "last_sync_at": "2026-12-22T17:01:23.268874+00:00",
-  "total_posts_analyzed": 76,
+  "updated_at": "2026-12-22T19:07:58.181874+00:00",
+  "last_sync_at": "2026-12-22T19:07:56.778369+00:00",
+  "total_posts_analyzed": 77,
   "daily_caps": {
     "max_daily_reels": 6,
     "max_daily_standard_reels": 3,
@@ -32,9 +32,9 @@
       "weight": 0.75
     },
     "map_reel": {
-      "count": 40,
-      "total_engagement": 1081,
-      "avg_engagement": 26.22,
+      "count": 41,
+      "total_engagement": 1092,
+      "avg_engagement": 20.89,
       "weight": 1.25
     }
   },
@@ -46,10 +46,10 @@
       "weight": 1.25
     },
     "أمن": {
-      "count": 60,
-      "total_engagement": 1262,
-      "avg_engagement": 9.77,
-      "weight": 1.076
+      "count": 61,
+      "total_engagement": 1273,
+      "avg_engagement": 10.2,
+      "weight": 1.113
     },
     "خدمات": {
       "count": 2,
@@ -73,7 +73,7 @@
       "count": 7,
       "total_engagement": 106,
       "avg_engagement": 8.02,
-      "weight": 0.884
+      "weight": 0.875
     }
   },
   "voice_performance": {
@@ -93,19 +93,19 @@
       "count": 15,
       "total_engagement": 313,
       "avg_engagement": 11.15,
-      "weight": 0.755
+      "weight": 0.791
     },
     "ali": {
-      "count": 15,
-      "total_engagement": 197,
-      "avg_engagement": 20.47,
-      "weight": 1.25
+      "count": 16,
+      "total_engagement": 208,
+      "avg_engagement": 17.16,
+      "weight": 1.217
     },
     "zariyah": {
       "count": 15,
       "total_engagement": 270,
       "avg_engagement": 11.01,
-      "weight": 0.75
+      "weight": 0.781
     }
   },
   "hourly_engagement": {
@@ -158,9 +158,9 @@
       "weight": 1.0
     },
     "18": {
-      "count": 10,
-      "total_engagement": 134,
-      "avg_engagement": 20.83,
+      "count": 11,
+      "total_engagement": 145,
+      "avg_engagement": 17.39,
       "weight": 1.0
     },
     "19": {
@@ -248,5 +248,5 @@
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 76 منشوراً | أفضل صيغة: map_reel (متوسط 26.2) | أعلى تصنيف تفاعلاً: عاجل (18.6) | أفضل صوت: adam (20.8)"
+  "learnings_summary": "تم تحليل 77 منشوراً | أفضل صيغة: map_reel (متوسط 20.9) | أعلى تصنيف تفاعلاً: عاجل (18.6) | أفضل صوت: adam (20.8)"
 }
