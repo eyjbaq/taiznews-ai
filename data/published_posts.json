@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-23T00:18:48.807148+00:00",
+    "headline": "الاتحاد الأوروبي يحذر من مجاعة وشيكة باليمن ويطالب برفع الحصار عن تعز",
+    "body": "حذر الاتحاد الأوروبي في بيان عاجل من خطر مجاعة وشيكة تهدد ملايين السكان في اليمن، مشدداً على ضرورة رفع الحصار المفروض على محافظة تعز فوراً لضمان تدفق المساعدات الإنسانية والمواد الأساسية. ودعا البيان المجتمع الدولي إلى اتخاذ خطوات عاجلة لتخفيف حدة الأزمة الإنسانية وتسهيل حركة البضائع والمدنيين.",
+    "category": "عاجل",
+    "post_type": "photo_card",
+    "voice_id": "",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "الاتحاد الأوروبي يطلق تحذيراً عاجلاً من مجاعة وشيكة في اليمن ويطالب برفع حصار تعز فوراً",
+    "article_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE42T1BPd05MRTBrX1ptb3AtRF96UW1tbk5Bb0xHcmhrMXhmdjNiQTF2QVM2UlhZY2t3Z2RsaUFYQlYwVzBMczY4azdnbGZZbjJHaVBobHU0SkNMTEU?oc=5",
+    "article_source": "جوجل نيوز (اليمن)",
+    "post_id": "1370905119430971_122143619433463181",
+    "photo_id": "122143619415463181",
+    "post_url": "https://www.facebook.com/1370905119430971_122143619433463181"
+  },
+  {
     "published_at": "2026-12-22T19:12:08.369139+00:00",
     "headline": "تجدد المواجهات الميدانية في جبهة وتير بمديرية جبل صبر",
     "body": "أفادت مصادر ميدانية بتجدد المواجهات العسكرية في جبهة وتير بمديرية جبل صبر جنوبي محافظة تعز، عقب محاولة تقدم نفذها مسلحو الجماعة اتجاه مواقع القوات الحكومية. وأكدت المصادر استمرار التوتر الميداني وتبادل التغطية النارية في المنطقة دون ورود تفاصيل فورية عن حصيلة المواجهات.",
@@ -7,8 +24,13 @@
     "post_type": "map_reel",
     "voice_id": "saleh",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 10,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 10
+    },
+    "metrics_updated_at": "2026-12-23T00:17:52.405697+00:00",
     "article_title": "عاجل: هجوم حو ثي عنيف يشعل المواجهات في جبهة وتير جنوبي تعز",
     "article_url": "https://crater-sky.com/posts/246514",
     "article_source": "كريتر سكاي",
@@ -24,8 +46,13 @@
     "post_type": "standard_reel",
     "voice_id": "maryam",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 14,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 14
+    },
+    "metrics_updated_at": "2026-12-23T00:17:52.405697+00:00",
     "article_title": "عاجل: اشتباكات عنيفة في جبهة الدفاع الجوي غربي تعز",
     "article_url": "https://crater-sky.com/posts/246517",
     "article_source": "كريتر سكاي",
@@ -69,7 +96,7 @@
       "shares": 0,
       "engagement_score": 8
     },
-    "metrics_updated_at": "2026-12-22T17:01:23.268874+00:00",
+    "metrics_updated_at": "2026-12-23T00:17:52.405697+00:00",
     "article_title": "عاجل: تجدد الضربات الجوية على معسكر حو ثي مستحدث على حدود تعز وإب",
     "article_url": "https://crater-sky.com/posts/246496",
     "article_source": "كريتر سكاي",
@@ -1881,22 +1908,5 @@
     "post_id": "1397364128963730",
     "photo_id": "1397364128963730",
     "post_url": "https://www.facebook.com/reel/1397364128963730"
-  },
-  {
-    "published_at": "2026-12-06T16:19:28.398529+00:00",
-    "headline": "تقرير حقوقي يوثق أكثر من 6 آلاف انتهاك بحق المدنيين في تعز خلال ثلاثة أشهر",
-    "body": "كشفت الشبكة اليمنية للحقوق والحريات في تقرير ميداني جديد عن توثيق أكثر من ستة آلاف انتهاك ارتكبه مسلحو الجماعة بحق المدنيين والأعيان المدنية في محافظة تعز خلال الأشهر الثلاثة الماضية. وتنوعت تلك الانتهاكات بين استهداف المناطق السكنية، والاعتداء المباشر على الممتلكات العامة والخاصة، والتضييق المستمر على حياة المواطنين.",
-    "category": "مجتمع",
-    "post_type": "photo_card",
-    "voice_id": "",
-    "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
-    "article_title": "الشبكة اليمنية للحقوق والحريات توثق 6016 جريمة وانتهاكا حوثيا في تعز خلال ثلاثة أشهر",
-    "article_url": "https://www.almashhad.news/news/511518",
-    "article_source": "المشهد اليمني",
-    "post_id": "1370905119430971_122140103259463181",
-    "photo_id": "122140103241463181",
-    "post_url": "https://www.facebook.com/1370905119430971_122140103259463181"
   }
 ]
