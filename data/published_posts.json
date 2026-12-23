@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-23T07:03:08.554017+00:00",
+    "headline": "ضربات جوية تستهدف عربات عسكرية في جبل الوعش شمال تعز",
+    "body": "شنت ضربات جوية مكثفة عدة استهدفت عربات عسكرية تابعة لقوات الجماعة في جبل الوعش شمال مدينة تعز، وسط تحليق مكثف في أجواء المنطقة. ولم تصدر حتى الآن أي تفاصيل رسمية حول حجم الخسائر البشرية أو المادية الناجمة عن الاستهدافات.",
+    "category": "أمن",
+    "post_type": "photo_card",
+    "voice_id": "",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "غارات جوية تستهدف عربات عسكرية للحوثي ين في جبل الوعش شمال تعز",
+    "article_url": "https://crater-sky.com/posts/246544",
+    "article_source": "كريتر سكاي",
+    "post_id": "1370905119430971_122143667577463181",
+    "photo_id": "122143667559463181",
+    "post_url": "https://www.facebook.com/1370905119430971_122143667577463181"
+  },
+  {
     "published_at": "2026-12-23T00:18:48.807148+00:00",
     "headline": "الاتحاد الأوروبي يحذر من مجاعة وشيكة باليمن ويطالب برفع الحصار عن تعز",
     "body": "حذر الاتحاد الأوروبي في بيان عاجل من خطر مجاعة وشيكة تهدد ملايين السكان في اليمن، مشدداً على ضرورة رفع الحصار المفروض على محافظة تعز فوراً لضمان تدفق المساعدات الإنسانية والمواد الأساسية. ودعا البيان المجتمع الدولي إلى اتخاذ خطوات عاجلة لتخفيف حدة الأزمة الإنسانية وتسهيل حركة البضائع والمدنيين.",
@@ -25,12 +42,12 @@
     "voice_id": "saleh",
     "scope": "taiz",
     "metrics": {
-      "reactions": 10,
+      "reactions": 14,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 10
+      "engagement_score": 14
     },
-    "metrics_updated_at": "2026-12-23T00:17:52.405697+00:00",
+    "metrics_updated_at": "2026-12-23T07:00:15.589941+00:00",
     "article_title": "عاجل: هجوم حو ثي عنيف يشعل المواجهات في جبهة وتير جنوبي تعز",
     "article_url": "https://crater-sky.com/posts/246514",
     "article_source": "كريتر سكاي",
@@ -52,7 +69,7 @@
       "shares": 0,
       "engagement_score": 14
     },
-    "metrics_updated_at": "2026-12-23T00:17:52.405697+00:00",
+    "metrics_updated_at": "2026-12-23T07:00:15.589941+00:00",
     "article_title": "عاجل: اشتباكات عنيفة في جبهة الدفاع الجوي غربي تعز",
     "article_url": "https://crater-sky.com/posts/246517",
     "article_source": "كريتر سكاي",
@@ -69,12 +86,12 @@
     "voice_id": "ali",
     "scope": "taiz",
     "metrics": {
-      "reactions": 11,
+      "reactions": 13,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 11
+      "engagement_score": 13
     },
-    "metrics_updated_at": "2026-12-22T19:07:56.778369+00:00",
+    "metrics_updated_at": "2026-12-23T07:00:15.589941+00:00",
     "article_title": "عاجل: تجدد المواجهات بين الجيش والحو ثيين في المكلكل شرقي تعز",
     "article_url": "https://crater-sky.com/posts/246502",
     "article_source": "كريتر سكاي",
@@ -96,7 +113,7 @@
       "shares": 0,
       "engagement_score": 8
     },
-    "metrics_updated_at": "2026-12-23T00:17:52.405697+00:00",
+    "metrics_updated_at": "2026-12-23T07:00:15.589941+00:00",
     "article_title": "عاجل: تجدد الضربات الجوية على معسكر حو ثي مستحدث على حدود تعز وإب",
     "article_url": "https://crater-sky.com/posts/246496",
     "article_source": "كريتر سكاي",
@@ -1886,27 +1903,5 @@
     "post_id": "29561575803498393",
     "photo_id": "29561575803498393",
     "post_url": "https://www.facebook.com/reel/29561575803498393"
-  },
-  {
-    "published_at": "2026-12-06T17:04:28.213869+00:00",
-    "headline": "سقوط قيادي ميداني بارز للجماعة في مواجهات بجبهة الضباب غرب تعز",
-    "body": "أفادت مصادر ميدانية بسقوط القيادي الميداني البارز في الجماعة علي مقبل المكلي خلال مواجهات عسكرية شهدتها جبهة الضباب غربي محافظة تعز.",
-    "category": "أمن",
-    "post_type": "map_reel",
-    "voice_id": "adam",
-    "scope": "taiz",
-    "metrics": {
-      "reactions": 17,
-      "comments": 0,
-      "shares": 0,
-      "engagement_score": 17
-    },
-    "metrics_updated_at": "2026-12-08T11:02:19.116025+00:00",
-    "article_title": "مقتل قيادي ميداني بارز في مليشيا الحوثي بجبهة الضباب غرب تعز",
-    "article_url": "https://www.almashhad.news/news/511540",
-    "article_source": "المشهد اليمني",
-    "post_id": "1397364128963730",
-    "photo_id": "1397364128963730",
-    "post_url": "https://www.facebook.com/reel/1397364128963730"
   }
 ]
