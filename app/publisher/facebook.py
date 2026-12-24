@@ -9,6 +9,8 @@ import re
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
+from urllib.parse import urlsplit
+
 import requests
 from dotenv import load_dotenv
 
@@ -274,6 +276,16 @@ def format_map_reel_caption(story: Any, article: Optional[Article] = None) -> Tu
     return short_title, caption
 
 
+REEL_GRAPH_API_VERSION = "v27.0"
+
+
+class ReelPublishUnconfirmed(Exception):
+    def __init__(self, video_id: str, category: str):
+        self.video_id = video_id
+        self.category = category
+        super().__init__(category)
+
+
 class FacebookPublisher:
     """Publishes news cards with captions to a Facebook Page via Graph API."""
 
@@ -389,16 +401,14 @@ class FacebookPublisher:
         title: str = "",
         scheduled_publish_time: Optional[int] = None,
     ) -> Optional[Dict[str, Any]]:
-        """Upload and publish (or schedule) a vertical video as a Reel on the Facebook Page via Graph API."""
+        """Upload and publish or schedule a Reel through the Reels API."""
         path = Path(video_path)
         if not path.exists():
-            LOGGER.error("Video file does not exist: %s", path)
-            print(f"❌ لم يتم العثور على ملف الفيديو: {path}")
+            LOGGER.error("Reel video file does not exist.")
             return None
 
         if not self.page_id or not self.access_token:
-            LOGGER.error("Missing FACEBOOK_PAGE_ID or FACEBOOK_PAGE_ACCESS_TOKEN.")
-            print("❌ تعذر النشر: بيانات فيسبوك (FACEBOOK_PAGE_ID أو FACEBOOK_PAGE_ACCESS_TOKEN) غير مكتملة في ملف .env")
+            LOGGER.error("Missing Facebook Page credentials.")
             return None
 
         if self.dry_run:
@@ -421,124 +431,138 @@ class FacebookPublisher:
                 res["scheduled_publish_time"] = int(scheduled_publish_time)
             return res
 
-        file_size = path.stat().st_size
-        file_size_mb = file_size / (1024 * 1024)
-        if scheduled_publish_time:
-            sched_dt = datetime.fromtimestamp(int(scheduled_publish_time), tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-            print(f"\n⏰ جاري رفع مقطع الريلز وجدولته للنشر عند {sched_dt} على صفحة فيسبوك (Page ID: {self.page_id}, الحجم: {file_size_mb:.1f} MB)...")
-        else:
-            print(f"\n🚀 جاري رفع مقطع الريلز ونشره على صفحة فيسبوك (Page ID: {self.page_id}, الحجم: {file_size_mb:.1f} MB)...")
+        init_url = (
+            f"https://graph.facebook.com/{REEL_GRAPH_API_VERSION}/"
+            f"{self.page_id}/video_reels"
+        )
 
-        # Approach 1: Dedicated Facebook Reels API (/{page_id}/video_reels)
+        # No finish request has been sent in this block.
         try:
-            init_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{self.page_id}/video_reels"
-            init_payload = {
-                "upload_phase": "start",
-                "access_token": self.access_token,
-            }
-            init_resp = requests.post(init_url, json=init_payload, timeout=30)
-            init_data = init_resp.json()
-
-            if init_resp.status_code == 200 and "upload_url" in init_data:
-                video_id = init_data.get("video_id")
-                upload_url = init_data.get("upload_url")
-                print(f"📡 تم تهيئة جلسة الريلز (Video ID: {video_id}). جاري رفع الملف الثنائي...")
-
-                # Step 2: Binary upload
-                upload_headers = {
-                    "Authorization": f"OAuth {self.access_token}",
-                    "file_size": str(file_size),
-                    "offset": "0",
-                    "Content-Type": "application/octet-stream",
-                }
-                with open(path, "rb") as vf:
-                    upload_resp = requests.post(upload_url, data=vf, headers=upload_headers, timeout=180)
-                if upload_resp.status_code >= 400:
-                    LOGGER.warning("video_reels binary upload returned HTTP %d: %s", upload_resp.status_code, upload_resp.text[:200])
-
-                # Step 3: Finish and Publish / Schedule
-                finish_payload: Dict[str, Any] = {
-                    "upload_phase": "finish",
-                    "video_id": video_id,
-                    "description": caption,
-                    "title": title or caption[:80],
+            file_size = path.stat().st_size
+            init_resp = requests.post(
+                init_url,
+                json={
+                    "upload_phase": "start",
                     "access_token": self.access_token,
-                }
-                if scheduled_publish_time:
-                    finish_payload["video_state"] = "SCHEDULED"
-                    finish_payload["scheduled_publish_time"] = int(scheduled_publish_time)
-                else:
-                    finish_payload["video_state"] = "PUBLISHED"
-
-                finish_resp = requests.post(init_url, json=finish_payload, timeout=45)
-                finish_data = finish_resp.json()
-
-                if finish_resp.status_code == 200 and finish_data.get("success", False):
-                    reel_url = f"https://www.facebook.com/reel/{video_id}"
-                    print("=" * 60)
-                    if scheduled_publish_time:
-                        sched_dt = datetime.fromtimestamp(int(scheduled_publish_time), tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-                        print(f"⏰ تم رفع وجدولة مقطع الريلز بنجاح على فيسبوك للنشر عند: {sched_dt}")
-                    else:
-                        print("🎉 تم نشر مقطع الريلز (Reel) بنجاح على فيسبوك عبر Video Reels API!")
-                    print(f"🆔 معرف الريلز: {video_id}")
-                    print(f"🔗 رابط الريلز: {reel_url}")
-                    print("=" * 60)
-                    self.last_error_code = None
-                    self.last_error_message = None
-                    out: Dict[str, Any] = {"id": video_id, "post_id": video_id, "url": reel_url}
-                    if scheduled_publish_time:
-                        out["scheduled_publish_time"] = int(scheduled_publish_time)
-                    return out
-                else:
-                    LOGGER.warning("video_reels finish returned: %s, falling back to /videos...", finish_data)
-            else:
-                LOGGER.warning("video_reels init returned: %s, falling back to /videos...", init_data)
-        except Exception as reel_exc:
-            LOGGER.warning("video_reels endpoint exception: %s, falling back to /videos...", reel_exc)
-
-        # Approach 2 (Fallback): Standard /{page_id}/videos endpoint (FB auto-detects 9:16 vertical as Reels)
-        try:
-            print("🔄 جاري الرفع عبر نقطة النهاية الموثوقة (/{page_id}/videos)...")
-            fallback_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{self.page_id}/videos"
-            with open(path, "rb") as vf:
-                files = {"source": (path.name, vf, "video/mp4")}
-                data: Dict[str, Any] = {
-                    "description": caption,
-                    "title": title or caption[:80],
-                    "access_token": self.access_token,
-                }
-                if scheduled_publish_time:
-                    data["published"] = "false"
-                    data["scheduled_publish_time"] = str(int(scheduled_publish_time))
-                resp = requests.post(fallback_url, data=data, files=files, timeout=180)
-
-            result = resp.json()
-            if resp.status_code == 200 and "id" in result:
-                vid_id = result.get("id")
-                post_url = f"https://www.facebook.com/watch/?v={vid_id}"
-                print("=" * 60)
-                if scheduled_publish_time:
-                    sched_dt = datetime.fromtimestamp(int(scheduled_publish_time), tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-                    print(f"⏰ تم رفع وجدولة الفيديو/الريلز بنجاح على فيسبوك للنشر عند: {sched_dt}")
-                else:
-                    print("🎉 تم نشر مقطع الريلز بنجاح على صفحة فيسبوك!")
-                print(f"🆔 معرف الفيديو/الريلز: {vid_id}")
-                print(f"🔗 الرابط: {post_url}")
-                print("=" * 60)
-                self.last_error_code = None
-                self.last_error_message = None
-                result["url"] = post_url
-                if scheduled_publish_time:
-                    result["scheduled_publish_time"] = int(scheduled_publish_time)
-                return result
-            else:
-                self._handle_api_error(result, resp.text, "نشر الريلز")
+                },
+                timeout=30,
+                allow_redirects=False,
+            )
+            if init_resp.status_code != 200:
+                LOGGER.warning("Reel init HTTP %d", init_resp.status_code)
                 return None
-        except Exception as exc:
-            LOGGER.error("Failed to publish video to Facebook: %s", exc)
-            print(f"❌ استثناء أثناء نشر الفيديو على فيسبوك: {exc}")
+
+            init_data = init_resp.json()
+            if not isinstance(init_data, dict):
+                LOGGER.warning("Reel init invalid response.")
+                return None
+
+            video_id = init_data.get("video_id")
+            upload_url = init_data.get("upload_url")
+            if (
+                not isinstance(video_id, str)
+                or not video_id.isascii()
+                or not video_id.isdigit()
+                or not isinstance(upload_url, str)
+            ):
+                LOGGER.warning("Reel init missing or invalid fields.")
+                return None
+
+            parsed = urlsplit(upload_url)
+            if (
+                parsed.scheme != "https"
+                or parsed.netloc != "rupload.facebook.com"
+                or not parsed.path
+                or parsed.fragment
+            ):
+                LOGGER.warning("Reel upload host or URL rejected.")
+                return None
+
+            upload_headers = {
+                "Authorization": f"OAuth {self.access_token}",
+                "file_size": str(file_size),
+                "offset": "0",
+                "Content-Type": "application/octet-stream",
+            }
+            with open(path, "rb") as vf:
+                upload_resp = requests.post(
+                    upload_url,
+                    data=vf,
+                    headers=upload_headers,
+                    timeout=180,
+                    allow_redirects=False,
+                )
+            if upload_resp.status_code != 200:
+                LOGGER.warning(
+                    "Reel upload HTTP %d", upload_resp.status_code
+                )
+                return None
+
+            upload_data = upload_resp.json()
+            if (
+                not isinstance(upload_data, dict)
+                or upload_data.get("success") is not True
+            ):
+                LOGGER.warning("Reel upload not confirmed.")
+                return None
+
+        except (requests.RequestException, ValueError, OSError):
+            LOGGER.warning("Reel initialization or upload failed.")
             return None
+
+        finish_payload: Dict[str, Any] = {
+            "upload_phase": "finish",
+            "video_id": video_id,
+            "description": caption,
+            "title": title or caption[:80],
+            "access_token": self.access_token,
+            "is_ai_generated": True,
+        }
+        if scheduled_publish_time:
+            finish_payload["video_state"] = "SCHEDULED"
+            finish_payload["scheduled_publish_time"] = int(
+                scheduled_publish_time
+            )
+        else:
+            finish_payload["video_state"] = "PUBLISHED"
+
+        # Once finish is attempted, an uncertain outcome must not become
+        # an ordinary failure or trigger another publication route.
+        try:
+            finish_resp = requests.post(
+                init_url,
+                json=finish_payload,
+                timeout=45,
+                allow_redirects=False,
+            )
+        except requests.RequestException:
+            raise ReelPublishUnconfirmed(video_id, "request_error") from None
+
+        if finish_resp.status_code != 200:
+            raise ReelPublishUnconfirmed(video_id, "http_non_200")
+
+        try:
+            finish_data = finish_resp.json()
+        except ValueError:
+            raise ReelPublishUnconfirmed(video_id, "invalid_json") from None
+
+        if (
+            not isinstance(finish_data, dict)
+            or finish_data.get("success") is not True
+        ):
+            raise ReelPublishUnconfirmed(video_id, "unexpected_response")
+
+        reel_url = f"https://www.facebook.com/reel/{video_id}"
+        self.last_error_code = None
+        self.last_error_message = None
+        out: Dict[str, Any] = {
+            "id": video_id,
+            "post_id": video_id,
+            "url": reel_url,
+        }
+        if scheduled_publish_time:
+            out["scheduled_publish_time"] = int(scheduled_publish_time)
+        return out
 
     def publish_text(
         self,
