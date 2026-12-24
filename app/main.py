@@ -56,6 +56,7 @@ from app.processing.relevance import (
 )
 from app.publisher.facebook import (
     FacebookPublisher,
+    ReelPublishUnconfirmed,
     format_facebook_caption,
     format_facebook_reel_caption,
     format_map_reel_caption,
@@ -494,7 +495,12 @@ def run_pipeline(
     published_summary: List[Tuple[str, str, str]] = []
     fatal_fb_auth_error = False
 
+    reel_blocked_urls = set()
+
     for seq_idx, (article, post) in enumerate(selected_pairs):
+        if article.url in reel_blocked_urls:
+            continue
+
         sched_ts: Optional[int] = (
             int(time.time()) + SECOND_POST_DELAY_SECONDS
             if len(selected_pairs) >= 2 and seq_idx > 0
@@ -510,15 +516,33 @@ def run_pipeline(
                 chosen_format=post.chosen_format or "photo_card",
             )
 
-        pub_result, actual_fmt, used_voice_key = _dispatch_selected_post(
-            post=post,
-            article=article,
-            preferred_voice=preferred_voice,
-            card_renderer=card_renderer,
-            facebook_publisher=facebook_publisher,
-            dry_run=dry_run,
-            sched_ts=sched_ts,
-        )
+        if (
+            not dry_run
+            and post.chosen_format in ("standard_reel", "map_reel")
+            and ledger_id is None
+        ):
+            reel_blocked_urls.add(article.url)
+            LOGGER.warning("Reel skipped: publishing ledger unavailable.")
+            continue
+
+        try:
+            pub_result, actual_fmt, used_voice_key = _dispatch_selected_post(
+                post=post,
+                article=article,
+                preferred_voice=preferred_voice,
+                card_renderer=card_renderer,
+                facebook_publisher=facebook_publisher,
+                dry_run=dry_run,
+                sched_ts=sched_ts,
+            )
+        except ReelPublishUnconfirmed as exc:
+            reel_blocked_urls.add(article.url)
+            LOGGER.warning(
+                "Reel finish unconfirmed: video_id=%s; "
+                "leaving ledger publishing.",
+                exc.video_id,
+            )
+            continue
 
         # Update the lifecycle immediately after dispatch returns.
         if not dry_run:
