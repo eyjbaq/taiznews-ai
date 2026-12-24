@@ -36,11 +36,11 @@
       "state": "ok"
     },
     "جوجل نيوز (اليمن)": {
-      "first_failed_at": "2026-12-24T13:01:20Z",
-      "last_error": "http_error",
-      "last_http_status": 429,
-      "last_ok_at": "2026-12-24T11:01:47Z",
-      "state": "failing"
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-24T15:02:22Z",
+      "state": "ok"
     },
     "جوجل نيوز (تعز)": {
       "first_failed_at": null,

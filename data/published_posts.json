@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-24T15:03:44.984943+00:00",
+    "headline": "تدشين مشروع تنموي عاجل لتأمين مياه الشرب لآلاف السكان في تعز",
+    "body": "دشن البرنامج السعودي لتنمية وإعمار اليمن مشروعا تنمويا عاجلا لتأمين مياه الشرب في محافظة تعز. ويستهدف المشروع تلبية احتياجات أكثر من ثلاثة وخمسين ألف مواطن من المياه النظيفة للحد من أزمة الجفاف الحادة والتخفيف من المعاناة الإنسانية التي تعيشها المدينة نتيجة الحصار وشح الموارد المائية.",
+    "category": "خدمات",
+    "post_type": "standard_reel",
+    "voice_id": "zariyah",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "البرنامج السعودي لتنمية وإعمار اليمن يدشّن الدعم التنموي العاجل لتأمين مياه الشرب في تعز",
+    "article_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBEVmo2Sk9pdVBkZjIxSVdvWl9aakxJQ18xTDNpdlUzWXZwSEEzOUVwd0pNLXR5dFZBZTNLNktWY1YyenZPWHpB?oc=5",
+    "article_source": "جوجل نيوز (اليمن)",
+    "post_id": "1567464308543482",
+    "photo_id": "1567464308543482",
+    "post_url": "https://www.facebook.com/reel/1567464308543482"
+  },
+  {
     "published_at": "2026-12-24T13:03:07.594781+00:00",
     "headline": "ضربات جوية تستهدف منشآت اتصالات في محافظة عمران",
     "body": "أفادت مصادر محلية بأن طيرانا حربيا شن ضربات جوية استهدفت منشآت وشبكة اتصالات تابعة لمسلحي الجماعة في مديرية السود بمحافظة عمران. وبحسب المصادر تركزت الضربات الجوية على منشآت الاتصالات في المنطقة دون توفر معلومات مؤكدة حتى الآن بشأن حجم الأضرار الخسائر الناجمة عن الحادث الميداني.",
@@ -24,8 +41,13 @@
     "post_type": "map_reel",
     "voice_id": "saleh",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 5,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 5
+    },
+    "metrics_updated_at": "2026-12-24T15:02:17.937501+00:00",
     "article_title": "شاهد.. أصوات التكبيرات والانفجارات تتزامن مع اشتداد المعارك في تعز",
     "article_url": "https://www.aljazeera.net/news/2026/12/24/%d8%a3%d8%b8%d9%87%d8%b1%d8%aa-%d9%85%d8%b4%d8%a7%d9%87%d8%af-%d9%85%d8%b5%d9%88%d8%b1%d8%a9-%d8%aa%d8%b9%d8%a7%d9%84%d9%8a-%d8%a7%d9%84%d8%aa%d9%83%d8%a8%d9%8a%d8%b1%d8%a7%d8%aa-%d9%85%d9%86?traffic_source=rss",
     "article_source": "الجزيرة (اليمن)",
@@ -81,12 +103,12 @@
     "voice_id": "ali",
     "scope": "taiz",
     "metrics": {
-      "reactions": 6,
+      "reactions": 10,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 6
+      "engagement_score": 10
     },
-    "metrics_updated_at": "2026-12-24T08:36:52.016200+00:00",
+    "metrics_updated_at": "2026-12-24T15:02:17.937501+00:00",
     "article_title": "عاجل: غارات جوية على تجمعات الحو ثيين في طالوق شرق تعز",
     "article_url": "https://crater-sky.com/posts/246609",
     "article_source": "كريتر سكاي",
@@ -1881,27 +1903,5 @@
     "post_id": "1370905119430971_122140674633463181",
     "photo_id": "122140674615463181",
     "post_url": "https://www.facebook.com/1370905119430971_122140674633463181"
-  },
-  {
-    "published_at": "2026-12-08T20:15:49.113134+00:00",
-    "headline": "ضربات جوية ومدفعية تستهدف تحصينات ومواقع للجماعة جنوب وغرب تعز",
-    "body": "أعلن المركز الإعلامي لمحور تعز عن استهداف تحصينات ومواقع عسكرية تابعة للجماعة بالمدفعية والطيران الحربي في جبهات جنوب وغرب تعز. وطالت الضربات تجمعات ومخازن أسلحة في منطقة الأقروض بمديرية المسراخ وتبة الضنين غربي المدينة مما أدى إلى سقوط عناصر من الجماعة وتدمير معدات عسكرية.",
-    "category": "أمن",
-    "post_type": "map_reel",
-    "voice_id": "adam",
-    "scope": "taiz",
-    "metrics": {
-      "reactions": 10,
-      "comments": 0,
-      "shares": 0,
-      "engagement_score": 10
-    },
-    "metrics_updated_at": "2026-12-09T13:01:23.349376+00:00",
-    "article_title": "غارات جوية تستهدف تجمعات ومخازن أسلحة للحوثيين جنوب وغرب تعز",
-    "article_url": "https://www.yemenmonitor.com/Details/ArtMID/908/ArticleID/190273?utm_source=rss&utm_medium=rss&utm_campaign=%25d8%25ba%25d8%25a7%25d8%25b1%25d8%25a7%25d8%25aa-%25d8%25ac%25d9%2588%25d9%258a%25d8%25a9-%25d8%25aa%25d8%25b3%25d8%25aa%25d9%2587%25d8%25af%25d9%2581-%25d8%25aa%25d8%25ac%25d9%2585%25d8%25b9%25d8%25a7%25d8%25aa-%25d9%2588%25d9%2585%25d8%25ae%25d8%25a7%25d8%25b2%25d9%2586-%25d8%25a3%25d8%25b3%25d9%2584%25d8%25ad%25d8%25a9",
-    "article_source": "يمن مونيتور",
-    "post_id": "1758231919158464",
-    "photo_id": "1758231919158464",
-    "post_url": "https://www.facebook.com/reel/1758231919158464"
   }
 ]
