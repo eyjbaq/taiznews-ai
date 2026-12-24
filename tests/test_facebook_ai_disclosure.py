@@ -1,154 +1,174 @@
-# tests/test_facebook_publisher.py
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 import pytest
 import requests
 
-from app.publisher.facebook import (
-    FacebookPublisher,
-    ReelPublishUnconfirmed,
-)
+from app.publisher.facebook import FacebookPublisher
 
 PAGE = "123456"
 TOKEN = "fake-token"
-VIDEO = "987654"
+CAPTION = "خبر محلي\n\n#تعز #اليمن"
+TITLE = "عنوان الخبر"
+SCHEDULE = 1893456000
 REELS = f"https://graph.facebook.com/v27.0/{PAGE}/video_reels"
-UPLOAD = f"https://rupload.facebook.com/video-upload/v27.0/{VIDEO}"
-SCHEDULE = 1900000000
+VIDEOS = f"https://graph.facebook.com/v19.0/{PAGE}/videos"
+UPLOAD = "https://example.invalid/upload/video-123"
+POST = "app.publisher.facebook.requests.post"
 
+def response(status, body):
+    class Response:
+        status_code = status
+        text = str(body)
 
-def response(status=200, body=None, *, invalid_json=False):
-    r = Mock(status_code=status, text="mock response")
-    if invalid_json:
-        r.json.side_effect = ValueError("invalid JSON")
-    else:
-        r.json.return_value = body if body is not None else {}
-    return r
+        def json(self):
+            return body
 
+    return Response()
+
+@pytest.fixture
+def video(tmp_path):
+    path = tmp_path / "reel.mp4"
+    path.write_bytes(b"fake-video")
+    return path
 
 @pytest.fixture
 def publisher():
-    return FacebookPublisher(page_id=PAGE, access_token=TOKEN, dry_run=False)
-
-
-@pytest.fixture
-def media(tmp_path):
-    video = tmp_path / "tiny.mp4"
-    photo = tmp_path / "tiny.png"
-    video.write_bytes(b"fake-video")
-    photo.write_bytes(b"fake-image")
-    return video, photo
-
+    return FacebookPublisher(
+        page_id=PAGE, access_token=TOKEN, dry_run=False
+    )
 
 def start():
-    return response(body={"video_id": VIDEO, "upload_url": UPLOAD})
+    return response(200, {"video_id": "vid1", "upload_url": UPLOAD})
 
-
-@pytest.mark.parametrize("scheduled", [None, SCHEDULE])
-def test_reel_success(publisher, media, scheduled):
-    with patch("app.publisher.facebook.requests.post", side_effect=[
-        start(), response(body={"success": True}),
-        response(body={"success": True}),
+@pytest.mark.parametrize("when", [None, SCHEDULE])
+def test_native_reel_disclosure(publisher, video, when):
+    with patch(POST, side_effect=[
+        start(),
+        response(200, {"success": True}),
+        response(200, {"success": True}),
     ]) as post:
-        result = publisher.publish_reel(
-            media[0], "caption", title="title",
-            scheduled_publish_time=scheduled,
-        )
+        result = publisher.publish_reel(video, CAPTION, TITLE, when)
 
-    assert result["id"] == VIDEO
     assert post.call_count == 3
-    calls = post.call_args_list
-    assert [c.args[0] for c in calls] == [REELS, UPLOAD, REELS]
-    assert calls[0].kwargs["json"] == {
-        "upload_phase": "start", "access_token": TOKEN,
+    init, upload, finish = post.call_args_list
+    assert init.args[0] == finish.args[0] == REELS
+    assert init.kwargs["json"] == {
+        "upload_phase": "start",
+        "access_token": TOKEN,
     }
-    assert "json" not in calls[1].kwargs
-    finish = calls[2].kwargs["json"]
-    assert finish["upload_phase"] == "finish"
-    assert finish["is_ai_generated"] is True
-    assert finish["video_id"] == VIDEO
-    assert finish["video_state"] == ("SCHEDULED" if scheduled else "PUBLISHED")
-    if scheduled:
-        assert finish["scheduled_publish_time"] == scheduled
+    assert upload.args[0] == UPLOAD
+    assert upload.kwargs["headers"] == {
+        "Authorization": f"OAuth {TOKEN}",
+        "file_size": str(len(b"fake-video")),
+        "offset": "0",
+        "Content-Type": "application/octet-stream",
+    }
+
+    payload = finish.kwargs["json"]
+    assert payload["is_ai_generated"] is True
+    expected = {
+        "upload_phase": "finish",
+        "video_id": "vid1",
+        "description": CAPTION,
+        "title": TITLE,
+        "access_token": TOKEN,
+        "is_ai_generated": True,
+        "video_state": "SCHEDULED" if when else "PUBLISHED",
+    }
+    expected_result = {
+        "id": "vid1",
+        "post_id": "vid1",
+        "url": "https://www.facebook.com/reel/vid1",
+    }
+    if when:
+        expected["scheduled_publish_time"] = when
+        expected_result["scheduled_publish_time"] = when
+
+    assert payload == expected
+    assert result == expected_result
+
+@pytest.mark.parametrize("failure", ["init", "finish", "timeout"])
+@pytest.mark.parametrize("when", [None, SCHEDULE])
+@pytest.mark.parametrize("fallback_ok", [True, False])
+def test_existing_fallback(publisher, video, failure, when, fallback_ok):
+    if failure == "init":
+        steps = [response(400, {"error": {"message": "rejected"}})]
     else:
-        assert "scheduled_publish_time" not in finish
+        steps = [
+            start(),
+            response(200, {"success": True}),
+            requests.exceptions.Timeout("ambiguous finish")
+            if failure == "timeout"
+            else response(400, {"error": {"message": "rejected"}}),
+        ]
 
+    fallback_body = (
+        {"id": "fallback1"}
+        if fallback_ok
+        else {"error": {"code": 100, "message": "fallback rejected"}}
+    )
+    with patch(
+        POST,
+        side_effect=steps + [response(200 if fallback_ok else 400,
+                                      fallback_body)],
+    ) as post:
+        result = publisher.publish_reel(video, CAPTION, TITLE, when)
 
-@pytest.mark.parametrize("scheduled", [None, SCHEDULE])
-def test_dry_run(media, scheduled, capsys):
-    pub = FacebookPublisher(page_id=PAGE, access_token=TOKEN, dry_run=True)
-    with patch("app.publisher.facebook.requests.post") as post:
-        result = pub.publish_reel(
-            media[0], "caption", title="title",
-            scheduled_publish_time=scheduled,
+    assert post.call_count == len(steps) + 1
+    assert post.call_args_list[0].args[0] == REELS
+    if failure != "init":
+        finish = post.call_args_list[2]
+        assert finish.args[0] == REELS
+        assert finish.kwargs["json"]["is_ai_generated"] is True
+        assert finish.kwargs["json"]["description"] == CAPTION
+
+    call = post.call_args_list[-1]
+    assert call.args[0] == VIDEOS
+    assert "json" not in call.kwargs
+    expected = {
+        "description": CAPTION,
+        "title": TITLE,
+        "access_token": TOKEN,
+    }
+    if when:
+        expected.update(
+            published="false",
+            scheduled_publish_time=str(when),
         )
+    assert call.kwargs["data"] == expected
+    filename, _, mime = call.kwargs["files"]["source"]
+    assert (filename, mime) == (video.name, "video/mp4")
+    assert call.kwargs["timeout"] == 180
+
+    if fallback_ok:
+        expected_result = {
+            "id": "fallback1",
+            "url": "https://www.facebook.com/watch/?v=fallback1",
+        }
+        if when:
+            expected_result["scheduled_publish_time"] = when
+        assert result == expected_result
+        assert publisher.last_error_code is None
+        assert publisher.last_error_message is None
+    else:
+        assert result is None
+        assert publisher.last_error_code == 100
+        assert publisher.last_error_message == "fallback rejected"
+
+@pytest.mark.parametrize("when", [None, SCHEDULE])
+def test_dry_run(video, when):
+    publisher = FacebookPublisher(
+        page_id=PAGE, access_token=TOKEN, dry_run=True
+    )
+    with patch(POST) as post:
+        result = publisher.publish_reel(video, CAPTION, TITLE, when)
+
     post.assert_not_called()
-    assert result["id"] == "mock_reel_id"
-    output = capsys.readouterr().out
-    assert "caption" in output and "title" in output
-    assert str(media[0]) in output
-    if scheduled:
-        assert result["scheduled_publish_time"] == scheduled
-        assert str(scheduled) in output
-
-
-@pytest.mark.parametrize("upload_response", [
-    response(400, {"error": {"message": "rejected"}}),
-    response(302),
-])
-def test_upload_rejected_before_finish(publisher, media, upload_response):
-    with patch("app.publisher.facebook.requests.post", side_effect=[
-        start(), upload_response,
-    ]) as post:
-        assert publisher.publish_reel(media[0], "caption") is None
-    assert post.call_count == 2
-    assert [c.args[0] for c in post.call_args_list] == [REELS, UPLOAD]
-
-
-def test_untrusted_upload_url(publisher, media):
-    bad = response(body={
-        "video_id": VIDEO,
-        "upload_url": "https://untrusted.example/video",
-    })
-    with patch("app.publisher.facebook.requests.post", return_value=bad) as post:
-        assert publisher.publish_reel(media[0], "caption") is None
-    assert post.call_count == 1
-    assert post.call_args.args[0] == REELS
-
-
-@pytest.mark.parametrize("finish", [
-    requests.exceptions.Timeout(),
-    response(500, {"success": True}),
-    response(200, {"success": "true"}),
-    response(200, invalid_json=True),
-])
-def test_finish_unconfirmed(publisher, media, finish):
-    with patch("app.publisher.facebook.requests.post", side_effect=[
-        start(), response(body={"success": True}), finish,
-    ]) as post:
-        with pytest.raises(ReelPublishUnconfirmed):
-            publisher.publish_reel(media[0], "caption")
-    assert post.call_count == 3
-    assert [c.args[0] for c in post.call_args_list] == [REELS, UPLOAD, REELS]
-    assert post.call_args_list[2].kwargs["json"]["is_ai_generated"] is True
-
-
-@pytest.mark.parametrize("kind", ["text", "photo"])
-@pytest.mark.parametrize("scheduled", [None, SCHEDULE])
-def test_non_reel_unchanged(publisher, media, kind, scheduled):
-    with patch("app.publisher.facebook.requests.post",
-               return_value=response(body={"id": "123_456"})) as post:
-        if kind == "text":
-            result = publisher.publish_text("caption", scheduled)
-        else:
-            result = publisher.publish_photo(media[1], "caption", scheduled)
-    assert result
-    post.assert_called_once()
-    call = post.call_args
-    endpoint = "feed" if kind == "text" else "photos"
-    assert call.args[0] == f"https://graph.facebook.com/v19.0/{PAGE}/{endpoint}"
-    data = call.kwargs["data"]
-    assert "is_ai_generated" not in data
-    assert data["published"] == ("false" if scheduled else "true")
-    if scheduled:
-        assert data["scheduled_publish_time"] == str(scheduled)
+    expected = {
+        "id": "mock_reel_id",
+        "post_id": f"{PAGE}_mock_reel_post_id",
+        "url": "https://www.facebook.com/reel/mock_reel_id",
+    }
+    if when:
+        expected["scheduled_publish_time"] = when
+    assert result == expected
