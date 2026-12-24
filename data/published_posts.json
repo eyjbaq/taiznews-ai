@@ -1,5 +1,22 @@
 [
   {
+    "published_at": "2026-12-24T21:55:37.112862+00:00",
+    "headline": "القوات الحكومية تصد هجوما واسعا لمسلحي الجماعة شرقي تعز",
+    "body": "شهدت الجبهات الشرقية لمدينة تعز مواجهات عسكرية واسعة عقب التصدي لهجوم شنته قوات الجماعة باتجاه مواقع تمركز القوات الحكومية. وأكدت مصادر ميدانية أن المواجهات امتدت على طول الخطوط المتقدمة وسط تبادل لإطلاق النار بالأسلحة الثقيلة والمتوسطة.",
+    "category": "عاجل",
+    "post_type": "photo_card",
+    "voice_id": "",
+    "scope": "taiz",
+    "metrics": null,
+    "metrics_updated_at": null,
+    "article_title": "اشتباكات عنيفة شرق تعز.. القوات الحكومية والمقاومة تصدّان هجوماً واسعاً لمليشيا الحوثي",
+    "article_url": "https://www.almashhad.news/news/514504",
+    "article_source": "المشهد اليمني",
+    "post_id": "1370905119430971_122143995939463181",
+    "photo_id": "122143995915463181",
+    "post_url": "https://www.facebook.com/1370905119430971_122143995939463181"
+  },
+  {
     "published_at": "2026-12-24T17:04:16.587186+00:00",
     "headline": "ضربات جوية تستهدف تجمعات وتحركات لمسلحي الجماعة في جبهة صبر جنوبي تعز",
     "body": "استهدفت ضربات جوية تجمعات وتحركات عسكرية تابعة لمسلحي الجماعة في جبهة صبر جنوبي محافظة تعز بحسب مصادر ميدانية. وأفادت المصادر بأن الضربات طالت مواقع ومسارات تحرك التعزيزات في الجبهة بالتزامن مع تصاعد التطورات الميدانية في عدة قطاعات بمحافظة تعز دون ورود معلومات مؤكدة عن حجم الخسائر.",
@@ -7,8 +24,13 @@
     "post_type": "map_reel",
     "voice_id": "adam",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 9,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 9
+    },
+    "metrics_updated_at": "2026-12-24T21:54:56.952840+00:00",
     "article_title": "عاجل: غارات جوية تستهدف تجمعات وتعزيزات حو ثية في جبهة صبر جنوبي تعز",
     "article_url": "https://crater-sky.com/posts/246681",
     "article_source": "كريتر سكاي",
@@ -41,8 +63,13 @@
     "post_type": "standard_reel",
     "voice_id": "zariyah",
     "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
+    "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "shares": 0,
+      "engagement_score": 1
+    },
+    "metrics_updated_at": "2026-12-24T21:54:56.952840+00:00",
     "article_title": "البرنامج السعودي لتنمية وإعمار اليمن يدشّن الدعم التنموي العاجل لتأمين مياه الشرب في تعز",
     "article_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBEVmo2Sk9pdVBkZjIxSVdvWl9aakxJQ18xTDNpdlUzWXZwSEEzOUVwd0pNLXR5dFZBZTNLNktWY1YyenZPWHpB?oc=5",
     "article_source": "جوجل نيوز (اليمن)",
@@ -76,12 +103,12 @@
     "voice_id": "saleh",
     "scope": "taiz",
     "metrics": {
-      "reactions": 5,
+      "reactions": 8,
       "comments": 0,
       "shares": 0,
-      "engagement_score": 5
+      "engagement_score": 8
     },
-    "metrics_updated_at": "2026-12-24T15:02:17.937501+00:00",
+    "metrics_updated_at": "2026-12-24T21:54:56.952840+00:00",
     "article_title": "شاهد.. أصوات التكبيرات والانفجارات تتزامن مع اشتداد المعارك في تعز",
     "article_url": "https://www.aljazeera.net/news/2026/12/24/%d8%a3%d8%b8%d9%87%d8%b1%d8%aa-%d9%85%d8%b4%d8%a7%d9%87%d8%af-%d9%85%d8%b5%d9%88%d8%b1%d8%a9-%d8%aa%d8%b9%d8%a7%d9%84%d9%8a-%d8%a7%d9%84%d8%aa%d9%83%d8%a8%d9%8a%d8%b1%d8%a7%d8%aa-%d9%85%d9%86?traffic_source=rss",
     "article_source": "الجزيرة (اليمن)",
@@ -1886,22 +1913,5 @@
     "post_id": "1707347207473273",
     "photo_id": "1707347207473273",
     "post_url": "https://www.facebook.com/reel/1707347207473273"
-  },
-  {
-    "published_at": "2026-12-09T13:03:29.050914+00:00",
-    "headline": "كارثة بيئية وصحية في تعز وسط تراكم آلاف أطنان النفايات وتفشي الأمراض",
-    "body": "تواجه مدينة تعز أوضاعا بيئية وصحية متفاقمة في ظل تراكم نحو اربعة آلاف طن من النفايات في أحيائها، مع إضافة قرابة سستم طنا يوميا. وتجاوز عدد الإصابات بالإسهالات المائية والكوليرا اثنان وسبعون ألف حالة، بينما ارتفعت إصابات حمى الضنك بنسبة ستة وعشرين بالمئة وسط عجز قطاع الصحة عن توفير الأدوية والأكسجين.",
-    "category": "مجتمع",
-    "post_type": "photo_card",
-    "voice_id": "",
-    "scope": "taiz",
-    "metrics": null,
-    "metrics_updated_at": null,
-    "article_title": "كارثة بيئية وصحية في تعز.. آلاف الأطنان من النفايات وتفشي الأمراض وسط انهيار الخدمات الصحية",
-    "article_url": "https://crater-sky.com/posts/245501",
-    "article_source": "كريتر سكاي",
-    "post_id": "1370905119430971_122140744341463181",
-    "photo_id": "122140744323463181",
-    "post_url": "https://www.facebook.com/1370905119430971_122140744341463181"
   }
 ]
