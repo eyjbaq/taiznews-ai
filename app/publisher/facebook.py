@@ -431,7 +431,7 @@ class FacebookPublisher:
 
         # Approach 1: Dedicated Facebook Reels API (/{page_id}/video_reels)
         try:
-            init_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{self.page_id}/video_reels"
+            init_url = f"https://graph.facebook.com/v27.0/{self.page_id}/video_reels"
             init_payload = {
                 "upload_phase": "start",
                 "access_token": self.access_token,
@@ -463,6 +463,7 @@ class FacebookPublisher:
                     "description": caption,
                     "title": title or caption[:80],
                     "access_token": self.access_token,
+                    "is_ai_generated": True,
                 }
                 if scheduled_publish_time:
                     finish_payload["video_state"] = "SCHEDULED"
