@@ -1,9 +1,9 @@
 {
   "version": 2,
   "created_at": "2026-11-11T02:54:03.124238+00:00",
-  "updated_at": "2026-12-25T11:01:19.246309+00:00",
-  "last_sync_at": "2026-12-25T11:01:15.844211+00:00",
-  "total_posts_analyzed": 87,
+  "updated_at": "2026-12-25T17:01:18.199912+00:00",
+  "last_sync_at": "2026-12-25T17:01:16.274729+00:00",
+  "total_posts_analyzed": 88,
   "daily_caps": {
     "max_daily_reels": 6,
     "max_daily_standard_reels": 3,
@@ -29,13 +29,13 @@
       "count": 42,
       "total_engagement": 449,
       "avg_engagement": 8.18,
-      "weight": 0.831
+      "weight": 0.854
     },
     "map_reel": {
-      "count": 45,
-      "total_engagement": 1151,
-      "avg_engagement": 11.5,
-      "weight": 1.169
+      "count": 46,
+      "total_engagement": 1161,
+      "avg_engagement": 10.98,
+      "weight": 1.146
     }
   },
   "category_performance": {
@@ -70,9 +70,9 @@
       "weight": 1.0
     },
     "مجتمع": {
-      "count": 8,
-      "total_engagement": 120,
-      "avg_engagement": 11.84,
+      "count": 9,
+      "total_engagement": 130,
+      "avg_engagement": 11.2,
       "weight": 1.25
     }
   },
@@ -84,22 +84,22 @@
       "weight": 1.25
     },
     "maryam": {
-      "count": 17,
-      "total_engagement": 237,
-      "avg_engagement": 14.06,
-      "weight": 1.25
+      "count": 18,
+      "total_engagement": 247,
+      "avg_engagement": 12.64,
+      "weight": 1.165
     },
     "saleh": {
       "count": 17,
       "total_engagement": 339,
       "avg_engagement": 9.01,
-      "weight": 0.809
+      "weight": 0.831
     },
     "ali": {
       "count": 18,
       "total_engagement": 241,
       "avg_engagement": 13.72,
-      "weight": 1.232
+      "weight": 1.25
     },
     "zariyah": {
       "count": 17,
@@ -152,8 +152,8 @@
       "weight": 1.0
     },
     "14": {
-      "count": 21,
-      "total_engagement": 451,
+      "count": 22,
+      "total_engagement": 461,
       "avg_engagement": 9.99,
       "weight": 1.0
     },
@@ -248,5 +248,5 @@
       "weight": 1.0
     }
   },
-  "learnings_summary": "تم تحليل 87 منشوراً | أفضل صيغة: map_reel (متوسط 11.5) | أعلى تصنيف تفاعلاً: عاجل (14.2) | أفضل صوت: adam (14.5)"
+  "learnings_summary": "تم تحليل 88 منشوراً | أفضل صيغة: map_reel (متوسط 11.0) | أعلى تصنيف تفاعلاً: عاجل (14.2) | أفضل صوت: adam (14.5)"
 }
