@@ -12,6 +12,16 @@ on:
         required: false
         default: ''
         type: string
+      video:
+        description: 'assets/manual/... or direct HTTPS MP4 URL (Reel)'
+        required: false
+        default: ''
+        type: string
+      ai_generated:
+        description: 'AI-generated disclosure (video only)'
+        required: true
+        default: true
+        type: boolean
       dry_run:
         description: 'Preview only'
         required: true
@@ -40,12 +50,14 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests pydantic python-dotenv 'pillow>=10.2.0'
+        run: pip install requests pydantic python-dotenv 'pillow>=10.2.0' av
 
       - name: Publish or preview
         env:
           MANUAL_CAPTION: ${{ inputs.caption }}
           MANUAL_IMAGE: ${{ inputs.image }}
+          MANUAL_VIDEO: ${{ inputs.video }}
+          MANUAL_AI_GENERATED: ${{ inputs.ai_generated }}
           MANUAL_DRY_RUN: ${{ inputs.dry_run }}
           GITHUB_TOKEN: ${{ github.token }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}

@@ -24,7 +24,7 @@ def env(monkeypatch, tmp_path):
     for key, value in values.items():
         monkeypatch.setenv(key, value)
     monkeypatch.setattr(m, "ROOT", tmp_path)
-    (tmp_path / "assets/manual").mkdir(parents=True)
+    (tmp_path / "assets/manual").mkdir(parents=True, exist_ok=True)
     return tmp_path
 
 
@@ -193,3 +193,386 @@ def test_photo(env, fb, monkeypatch):
 def test_key_distinguishes_images():
     assert m.key_for("a", b"bc") != m.key_for("ab", b"c")
     assert m.key_for("a", b"x") != m.key_for("a", b"y")
+
+
+from unittest.mock import MagicMock
+
+import pytest
+
+import app.manual_post as m
+
+
+@pytest.fixture
+def reel_path(tmp_path):
+    base = tmp_path / "assets" / "manual"
+    base.mkdir(parents=True, exist_ok=True)
+    path = base / "test.mp4"
+    path.write_bytes(b"fake mp4 content")
+    return path
+
+
+def reel_response(payload, status=200):
+    response = MagicMock()
+    response.status_code = status
+    response.json.return_value = payload
+    response.__enter__.return_value = response
+    return response
+
+
+@pytest.mark.parametrize("value,expected", [
+    ("true", True),
+    ("false", False),
+    ("TRUE", True),
+])
+def test_reel_ai_flag(monkeypatch, value, expected):
+    monkeypatch.setenv("MANUAL_AI_GENERATED", value)
+    assert m.ai_generated() is expected
+
+
+def test_reel_ai_flag_default_and_invalid(monkeypatch):
+    monkeypatch.delenv("MANUAL_AI_GENERATED", raising=False)
+    assert m.ai_generated() is True
+    monkeypatch.setenv("MANUAL_AI_GENERATED", "yes")
+    with pytest.raises(ValueError):
+        m.ai_generated()
+
+
+def test_reel_local_copy_and_lock(reel_path, tmp_path, monkeypatch):
+    monkeypatch.setattr(m, "ROOT", tmp_path)
+    target_dir = tmp_path / "temp"
+    target_dir.mkdir()
+    copy = m.video_file("assets/manual/test.mp4", target_dir)
+    assert copy != reel_path
+    assert copy.read_bytes() == reel_path.read_bytes()
+    assert m.key_for("caption", None, copy) == m.key_for(
+        "caption", None, reel_path
+    )
+    assert m.key_for("caption", None, copy) != m.key_for("caption", None)
+    copy.write_bytes(b"different")
+    assert m.key_for("caption", None, copy) != m.key_for(
+        "caption", None, reel_path
+    )
+
+
+def test_reel_local_reject_outside(tmp_path, monkeypatch):
+    monkeypatch.setattr(m, "ROOT", tmp_path)
+    outside = tmp_path / "outside.mp4"
+    outside.write_bytes(b"data")
+    with pytest.raises(ValueError):
+        m.video_file("outside.mp4", tmp_path)
+
+
+def test_reel_local_size_cap(reel_path, tmp_path, monkeypatch):
+    monkeypatch.setattr(m, "ROOT", tmp_path)
+    monkeypatch.setattr(m, "MAX_VIDEO_BYTES", 2)
+    with pytest.raises(ValueError, match="too large"):
+        m.video_file("assets/manual/test.mp4", tmp_path)
+
+
+def test_reel_remote_stream_cap(monkeypatch, tmp_path):
+    monkeypatch.setattr(m, "MAX_VIDEO_BYTES", 3)
+    monkeypatch.setattr(
+        m.socket, "getaddrinfo",
+        lambda *a, **kw: [(None, None, None, None, ("8.8.8.8", 443))]
+    )
+    response = reel_response({})
+    response.headers = {}
+    response.iter_content.return_value = iter([b"ab", b"cd"])
+    get = MagicMock(return_value=response)
+    monkeypatch.setattr(m.requests, "get", get)
+    with pytest.raises(ValueError, match="too large"):
+        m.video_file("https://example.com/video.mp4", tmp_path)
+    assert get.call_args.kwargs["stream"] is True
+    assert get.call_args.kwargs["allow_redirects"] is False
+
+
+def test_reel_remote_private_rejected(monkeypatch, tmp_path):
+    monkeypatch.setattr(
+        m.socket, "getaddrinfo",
+        lambda *a, **kw: [(None, None, None, None, ("127.0.0.1", 443))]
+    )
+    get = MagicMock()
+    monkeypatch.setattr(m.requests, "get", get)
+    with pytest.raises(ValueError, match="public"):
+        m.video_file("https://example.com/video.mp4", tmp_path)
+    get.assert_not_called()
+
+
+@pytest.mark.parametrize("generated", [True, False])
+def test_reel_finish_and_poll(reel_path, monkeypatch, generated):
+    monkeypatch.setenv("FACEBOOK_PAGE_ID", "123")
+    monkeypatch.setenv("FACEBOOK_PAGE_ACCESS_TOKEN", "secret")
+    calls = []
+
+    def request(method, url, **kwargs):
+        calls.append((method, url, kwargs))
+        if method == "GET":
+            return reel_response({
+                "status": {"publishing_phase": {"status": "completed"}}
+            })
+        if kwargs["json"]["upload_phase"] == "start":
+            return reel_response({
+                "video_id": "456",
+                "upload_url": "https://rupload.facebook.com/video-upload/v27.0/456",
+            })
+        return reel_response({"success": True})
+
+    monkeypatch.setattr(m.requests, "request", request)
+    upload = MagicMock(return_value=reel_response({"success": True}))
+    monkeypatch.setattr(m.requests, "post", upload)
+
+    assert m.publish_video(reel_path, "caption", generated) == ("published", "456")
+    assert len(calls) == 3
+    assert calls[0][1] == "https://graph.facebook.com/v27.0/123/video_reels"
+    assert calls[0][2]["json"] == {"upload_phase": "start", "access_token": "secret"}
+    assert calls[1][2]["json"] == {
+        "upload_phase": "finish",
+        "video_id": "456",
+        "video_state": "PUBLISHED",
+        "description": "caption",
+        "is_ai_generated": generated,
+        "access_token": "secret",
+    }
+    assert type(calls[1][2]["json"]["is_ai_generated"]) is bool
+    assert calls[2][1] == "https://graph.facebook.com/v27.0/456"
+    assert calls[2][2]["params"] == {"fields": "status"}
+    assert calls[2][2]["headers"]["Authorization"] == "OAuth secret"
+    for _, url, kwargs in calls:
+        assert "secret" not in url
+        assert kwargs["allow_redirects"] is False
+    headers = upload.call_args.kwargs["headers"]
+    assert headers["Authorization"] == "OAuth secret"
+    assert headers["offset"] == "0"
+    assert headers["file_size"] == str(reel_path.stat().st_size)
+    assert upload.call_count == 1
+
+
+def test_reel_upload_failure_no_finish(reel_path, monkeypatch):
+    monkeypatch.setenv("FACEBOOK_PAGE_ID", "123")
+    monkeypatch.setenv("FACEBOOK_PAGE_ACCESS_TOKEN", "secret")
+    request = MagicMock(return_value=reel_response({
+        "video_id": "456",
+        "upload_url": "https://rupload.facebook.com/video-upload/v27.0/456",
+    }))
+    monkeypatch.setattr(m.requests, "request", request)
+    upload = MagicMock(return_value=reel_response({"success": False}))
+    monkeypatch.setattr(m.requests, "post", upload)
+    with pytest.raises(RuntimeError, match="upload not confirmed"):
+        m.publish_video(reel_path, "caption", True)
+    assert request.call_count == 1
+    assert upload.call_count == 1
+
+
+def test_reel_finish_failure_no_fallback(reel_path, monkeypatch):
+    monkeypatch.setenv("FACEBOOK_PAGE_ID", "123")
+    monkeypatch.setenv("FACEBOOK_PAGE_ACCESS_TOKEN", "secret")
+    request = MagicMock(side_effect=[
+        reel_response({
+            "video_id": "456",
+            "upload_url": "https://rupload.facebook.com/video-upload/v27.0/456",
+        }),
+        reel_response({"success": False}),
+    ])
+    monkeypatch.setattr(m.requests, "request", request)
+    upload = MagicMock(return_value=reel_response({"success": True}))
+    monkeypatch.setattr(m.requests, "post", upload)
+    with pytest.raises(RuntimeError, match="finish not confirmed"):
+        m.publish_video(reel_path, "caption", False)
+    assert request.call_count == 2
+    assert upload.call_count == 1
+    assert all("/videos" not in c.args[1] for c in request.call_args_list)
+
+
+@pytest.mark.parametrize("status,expected", [
+    ({"video_status": "processing"}, "still processing"),
+    ({"publish_status": "published"}, "published"),
+    ({"publishing_phase": {"status": "complete"}}, "published"),
+    ({"publishing_phase": {"status": "completed"}}, "published"),
+    ({"video_status": "error"}, "error"),
+    ({"publishing_phase": {"status": "failed"}}, "error"),
+])
+def test_reel_poll_outcomes(reel_path, monkeypatch, status, expected):
+    monkeypatch.setenv("FACEBOOK_PAGE_ID", "123")
+    monkeypatch.setenv("FACEBOOK_PAGE_ACCESS_TOKEN", "secret")
+    monkeypatch.setattr(m, "POLL_ATTEMPTS", 2)
+    monkeypatch.setattr(m.time, "sleep", lambda _: None)
+    calls = []
+
+    def request(method, url, **kwargs):
+        calls.append(method)
+        if method == "GET":
+            return reel_response({"status": status})
+        if kwargs["json"]["upload_phase"] == "start":
+            return reel_response({
+                "video_id": "456",
+                "upload_url": "https://rupload.facebook.com/video-upload/v27.0/456",
+            })
+        return reel_response({"success": True})
+
+    monkeypatch.setattr(m.requests, "request", request)
+    monkeypatch.setattr(
+        m.requests, "post",
+        MagicMock(return_value=reel_response({"success": True})),
+    )
+    if expected == "error":
+        with pytest.raises(RuntimeError, match="processing/publishing error"):
+            m.publish_video(reel_path, "caption", True)
+        assert calls == ["POST", "POST", "GET"]
+    else:
+        assert m.publish_video(reel_path, "caption", True) == (expected, "456")
+        assert calls == ["POST", "POST", "GET"] + (
+            ["GET"] if expected == "still processing" else []
+        )
+
+
+def test_reel_upload_host_restricted():
+    assert m.upload_url_valid(
+        "https://rupload.facebook.com/video-upload/v27.0/456"
+    )
+    assert not m.upload_url_valid("https://rupload.facebook.com.evil.test/x")
+    assert not m.upload_url_valid("http://rupload.facebook.com/x")
+    assert not m.upload_url_valid("https://user@rupload.facebook.com/x")
+
+
+def test_reel_preview_no_reservation(reel_path, env, monkeypatch):
+    monkeypatch.setenv("MANUAL_IMAGE", "")
+    monkeypatch.setenv("MANUAL_VIDEO", "assets/manual/test.mp4")
+    monkeypatch.setenv("MANUAL_DRY_RUN", "true")
+    monkeypatch.setenv("MANUAL_AI_GENERATED", "false")
+    monkeypatch.setattr(m, "video_status", lambda p: "MP4, 540 x 960, 3 s")
+    monkeypatch.setattr(m, "tag_exists", lambda key: False)
+    reserve = MagicMock()
+    publish = MagicMock()
+    summaries = []
+    monkeypatch.setattr(m, "reserve", reserve)
+    monkeypatch.setattr(m, "publish_video", publish)
+    monkeypatch.setattr(m, "summary", summaries.append)
+    m.main()
+    reserve.assert_not_called()
+    publish.assert_not_called()
+    assert any("540 x 960" in s for s in summaries)
+    assert any("AI generated: false" in s for s in summaries)
+
+
+def test_reel_validation_before_reservation(reel_path, env, monkeypatch):
+    monkeypatch.setenv("MANUAL_IMAGE", "")
+    monkeypatch.setenv("MANUAL_VIDEO", "assets/manual/test.mp4")
+    monkeypatch.setenv("MANUAL_DRY_RUN", "false")
+    def invalid(path):
+        raise ValueError("Invalid video")
+    monkeypatch.setattr(m, "video_status", invalid)
+    reserve = MagicMock()
+    monkeypatch.setattr(m, "reserve", reserve)
+    with pytest.raises(ValueError, match="Invalid video"):
+        m.main()
+    reserve.assert_not_called()
+
+
+def test_reel_image_conflict(env, monkeypatch):
+    monkeypatch.setenv("MANUAL_IMAGE", "assets/manual/image.png")
+    monkeypatch.setenv("MANUAL_VIDEO", "assets/manual/test.mp4")
+    reserve = MagicMock()
+    monkeypatch.setattr(m, "reserve", reserve)
+    with pytest.raises(ValueError, match="not both"):
+        m.main()
+    reserve.assert_not_called()
+
+
+def test_reel_live_retains_lock_on_timeout(reel_path, env, monkeypatch):
+    monkeypatch.setenv("MANUAL_IMAGE", "")
+    monkeypatch.setenv("MANUAL_VIDEO", "assets/manual/test.mp4")
+    monkeypatch.setenv("MANUAL_DRY_RUN", "false")
+    monkeypatch.setattr(m, "video_status", lambda p: "valid")
+    reserve = MagicMock()
+    publish = MagicMock(side_effect=RuntimeError("timeout"))
+    monkeypatch.setattr(m, "reserve", reserve)
+    monkeypatch.setattr(m, "publish_video", publish)
+    with pytest.raises(RuntimeError, match="timeout"):
+        m.main()
+    reserve.assert_called_once()
+    publish.assert_called_once()
+    assert not publish.call_args.args[0].exists()
+
+def test_reel_status_get_failure_after_finish(reel_path, monkeypatch):
+    monkeypatch.setenv("FACEBOOK_PAGE_ID", "123")
+    monkeypatch.setenv("FACEBOOK_PAGE_ACCESS_TOKEN", "secret")
+    request = MagicMock(side_effect=[
+        reel_response({
+            "video_id": "456",
+            "upload_url": "https://rupload.facebook.com/video-upload/v27.0/456",
+        }),
+        reel_response({"success": True}),
+        m.requests.Timeout(),
+    ])
+    monkeypatch.setattr(m.requests, "request", request)
+    monkeypatch.setattr(
+        m.requests, "post",
+        MagicMock(return_value=reel_response({"success": True})),
+    )
+    assert m.publish_video(reel_path, "caption", True) == (
+        "accepted by Facebook, status not confirmed", "456"
+    )
+    assert request.call_count == 3
+
+def test_reel_graph_error_redacts_token(monkeypatch):
+    monkeypatch.setattr(m.requests, "request", MagicMock(return_value=reel_response(
+        {"error": {"code": 100, "message": "Rejected token secret"}},
+        status=400,
+    )))
+    with pytest.raises(RuntimeError) as exc:
+        m.graph_call("POST", f"{m.GRAPH}/123/video_reels", "secret")
+    assert "100" in str(exc.value)
+    assert "Rejected token ***" in str(exc.value)
+    assert "secret" not in str(exc.value)
+
+@pytest.fixture
+def make_mp4(tmp_path):
+    import av
+    from fractions import Fraction
+
+    def make(width, height, seconds=3, fps=24):
+        path = tmp_path / "sample.mp4"
+        with av.open(str(path), "w", format="mp4") as container:
+            stream = container.add_stream("mpeg4", rate=fps)
+            stream.width = width
+            stream.height = height
+            stream.pix_fmt = "yuv420p"
+            frame = av.VideoFrame(width, height, "yuv420p")
+            for plane in frame.planes:
+                plane.update(bytes(plane.buffer_size))
+            for i in range(round(seconds * fps)):
+                frame.pts = i
+                frame.time_base = Fraction(1, fps)
+                for packet in stream.encode(frame):
+                    container.mux(packet)
+            for packet in stream.encode():
+                container.mux(packet)
+        return path
+
+    return make
+
+def test_video_status_valid_mp4(make_mp4):
+    result = m.video_status(make_mp4(540, 960))
+    assert "540 x 960" in result
+    assert "3.00 s" in result
+    assert "24.000 fps" in result
+
+@pytest.mark.parametrize("width,height,seconds,fps,reason", [
+    (960, 540, 3, 24, "9:16"),
+    (540, 960, 2, 24, "duration"),
+    (540, 960, 3, 20, "frame rate"),
+])
+def test_video_status_rejects_mp4(make_mp4, width, height, seconds, fps, reason):
+    path = make_mp4(width, height, seconds, fps)
+    with pytest.raises(ValueError, match=reason):
+        m.video_status(path)
+
+def test_video_status_not_video(tmp_path):
+    path = tmp_path / "invalid.mp4"
+    path.write_bytes(b"not a video")
+    with pytest.raises(ValueError, match="inspect video"):
+        m.video_status(path)
+
+def test_caption_literal_newline(monkeypatch):
+    monkeypatch.setenv("MANUAL_CAPTION", r"first\nsecond")
+    assert m.caption() == "first\nsecond"
