@@ -1,0 +1,53 @@
+name: Manual Facebook Post
+
+on:
+  workflow_dispatch:
+    inputs:
+      caption:
+        description: 'Caption (literal \n becomes a newline)'
+        required: true
+        type: string
+      image:
+        description: 'assets/manual/... or direct HTTPS PNG/JPEG URL'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Preview only'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manual-facebook-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests pydantic python-dotenv 'pillow>=10.2.0'
+
+      - name: Publish or preview
+        env:
+          MANUAL_CAPTION: ${{ inputs.caption }}
+          MANUAL_IMAGE: ${{ inputs.image }}
+          MANUAL_DRY_RUN: ${{ inputs.dry_run }}
+          GITHUB_TOKEN: ${{ github.token }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+        run: python -m app.manual_post
