@@ -576,3 +576,180 @@ def test_video_status_not_video(tmp_path):
 def test_caption_literal_newline(monkeypatch):
     monkeypatch.setenv("MANUAL_CAPTION", r"first\nsecond")
     assert m.caption() == "first\nsecond"
+
+
+@pytest.mark.parametrize("video,generated", [
+    ("", "false"),
+    ("", "true"),
+    ("assets/manual/test.mp4", "true"),
+    ("assets/manual/test.mp4", "invalid"),
+])
+def test_cover_requires_non_ai_video(
+    env, fb, monkeypatch, video, generated
+):
+    monkeypatch.setenv("MANUAL_COVER", "assets/manual/cover.png")
+    monkeypatch.setenv("MANUAL_VIDEO", video)
+    monkeypatch.setenv("MANUAL_AI_GENERATED", generated)
+    image = Mock()
+    reserve = Mock()
+    request = Mock()
+    monkeypatch.setattr(m, "image_bytes", image)
+    monkeypatch.setattr(m, "reserve", reserve)
+    monkeypatch.setattr(m, "github_request", request)
+    with pytest.raises(ValueError):
+        m.main()
+    image.assert_not_called()
+    reserve.assert_not_called()
+    request.assert_not_called()
+    fb[1].assert_not_called()
+
+
+@pytest.mark.parametrize("fmt,suffix,mime", [
+    ("PNG", ".png", "image/png"),
+    ("JPEG", ".jpg", "image/jpeg"),
+])
+def test_cover_upload_and_poll(
+    env, reel_path, monkeypatch, fmt, suffix, mime
+):
+    cover = encoded(fmt)
+    monkeypatch.setenv("FACEBOOK_PAGE_ID", "123")
+    monkeypatch.setenv("FACEBOOK_PAGE_ACCESS_TOKEN", "secret")
+    calls = []
+
+    def request(method, url, **kwargs):
+        calls.append((method, url))
+        assert kwargs["allow_redirects"] is False
+        assert kwargs["headers"]["Authorization"] == "OAuth secret"
+        if method == "POST":
+            assert url == f"{m.GRAPH}/123/videos"
+            assert kwargs["data"] == {
+                "access_token": "secret",
+                "description": "caption",
+                "published": "true",
+            }
+            files = kwargs["files"]
+            assert set(files) == {"source", "thumb"}
+            name, source, content_type = files["source"]
+            assert (name, content_type) == ("upload.mp4", "video/mp4")
+            assert source.read() == reel_path.read_bytes()
+            assert files["thumb"] == ("cover" + suffix, cover, mime)
+            return reel_response({"id": "456"})
+        assert method == "GET"
+        assert url == f"{m.GRAPH}/456"
+        assert kwargs["params"] == {"fields": "status"}
+        return reel_response({
+            "status": {"publishing_phase": {"status": "completed"}}
+        })
+
+    monkeypatch.setattr(m.requests, "request", request)
+    assert m.publish_video_with_cover(
+        reel_path, "caption", cover, suffix
+    ) == ("published", "456")
+    assert calls == [
+        ("POST", f"{m.GRAPH}/123/videos"),
+        ("GET", f"{m.GRAPH}/456"),
+    ]
+
+
+@pytest.mark.parametrize("failure", ["timeout", "error", "missing_id"])
+def test_cover_failure_no_retry_or_fallback(
+    env, reel_path, monkeypatch, failure
+):
+    monkeypatch.setenv("MANUAL_VIDEO", "assets/manual/test.mp4")
+    monkeypatch.setenv("MANUAL_COVER", asset(env, "cover.png", encoded("PNG")))
+    monkeypatch.setenv("MANUAL_AI_GENERATED", "false")
+    monkeypatch.setattr(m, "video_status", Mock(return_value="valid"))
+    reserve = Mock()
+    monkeypatch.setattr(m, "reserve", reserve)
+    reel = Mock()
+    monkeypatch.setattr(m, "publish_video", reel)
+
+    def request(method, url, **kwargs):
+        assert method == "POST"
+        assert url == f"{m.GRAPH}/test/videos"
+        if failure == "timeout":
+            raise m.requests.Timeout("secret")
+        if failure == "error":
+            return reel_response({
+                "error": {"code": 100, "message": "bad test token"}
+            }, status=400)
+        return reel_response({"success": True})
+
+    call = Mock(side_effect=request)
+    monkeypatch.setattr(m.requests, "request", call)
+    with pytest.raises(RuntimeError) as exc:
+        m.main()
+    assert "test" not in str(exc.value)
+    assert call.call_count == 1
+    reserve.assert_called_once()
+    reel.assert_not_called()
+    assert "Tag retained" in (env / "summary").read_text()
+
+
+@pytest.mark.parametrize("has_cover", [False, True])
+def test_video_preview_route(
+    env, reel_path, fb, monkeypatch, has_cover
+):
+    monkeypatch.setenv("MANUAL_VIDEO", "assets/manual/test.mp4")
+    monkeypatch.setenv("MANUAL_AI_GENERATED", "false")
+    monkeypatch.setenv("MANUAL_DRY_RUN", "true")
+    monkeypatch.setenv(
+        "MANUAL_COVER",
+        asset(env, "cover.png", encoded("PNG")) if has_cover else "",
+    )
+    monkeypatch.setattr(m, "video_status", Mock(return_value="valid"))
+    monkeypatch.setattr(m, "tag_exists", Mock(return_value=False))
+    reserve = Mock()
+    publish = Mock()
+    monkeypatch.setattr(m, "reserve", reserve)
+    monkeypatch.setattr(m, "publish_video", publish)
+    monkeypatch.setattr(m, "publish_video_with_cover", publish)
+    m.main()
+    report = (env / "summary").read_text()
+    if has_cover:
+        assert "Cover: PNG, 32 x 24" in report
+        assert "Route: /videos (multipart source + thumb)" in report
+    else:
+        assert "Cover: none" in report
+        assert "Route: /video_reels" in report
+    reserve.assert_not_called()
+    publish.assert_not_called()
+    fb[1].assert_not_called()
+
+
+def test_cover_dispatch_and_same_lock(env, reel_path, monkeypatch):
+    cover = encoded("JPEG")
+    monkeypatch.setenv("MANUAL_VIDEO", "assets/manual/test.mp4")
+    monkeypatch.setenv("MANUAL_COVER", asset(env, "cover.jpg", cover))
+    monkeypatch.setenv("MANUAL_AI_GENERATED", "false")
+    monkeypatch.setattr(m, "video_status", Mock(return_value="valid"))
+    reserve = Mock()
+    monkeypatch.setattr(m, "reserve", reserve)
+    upload = Mock(return_value=("published", "456"))
+    reel = Mock()
+    monkeypatch.setattr(m, "publish_video_with_cover", upload)
+    monkeypatch.setattr(m, "publish_video", reel)
+    m.main()
+    text = "خبر أول\n#تعز 😊"
+    reserve.assert_called_once_with(m.key_for(text, None, reel_path))
+    path, actual_text, actual_cover, suffix = upload.call_args.args
+    assert actual_text == text
+    assert actual_cover == cover
+    assert suffix == ".jpg"
+    assert path.name == "upload.mp4"
+    reel.assert_not_called()
+    assert "Reel video ID: `456`" in (env / "summary").read_text()
+
+
+def test_invalid_cover_before_reservation(env, reel_path, monkeypatch):
+    monkeypatch.setenv("MANUAL_VIDEO", "assets/manual/test.mp4")
+    monkeypatch.setenv("MANUAL_AI_GENERATED", "false")
+    monkeypatch.setenv("MANUAL_COVER", asset(env, "bad.gif", encoded("GIF")))
+    reserve = Mock()
+    request = Mock()
+    monkeypatch.setattr(m, "reserve", reserve)
+    monkeypatch.setattr(m, "github_request", request)
+    with pytest.raises((ValueError, OSError)):
+        m.main()
+    reserve.assert_not_called()
+    request.assert_not_called()

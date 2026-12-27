@@ -294,9 +294,8 @@ def graph_call(method, url, token, **kwargs):
             method,
             url,
             headers={"Authorization": f"OAuth {token}"},
-            timeout=(10, 30),
             allow_redirects=False,
-            **kwargs,
+            **{"timeout": (10, 30), **kwargs},
         )
         try:
             payload = response.json()
@@ -339,11 +338,74 @@ def upload_url_valid(value):
         return False
 
 
+def poll_video_status(video_id, token):
+    for attempt in range(POLL_ATTEMPTS):
+        try:
+            payload = graph_call(
+                "GET", f"{GRAPH}/{video_id}", token,
+                params={"fields": "status"},
+            )
+            status = payload.get("status")
+            if not isinstance(status, dict):
+                raise RuntimeError("Invalid Reel status response")
+        except RuntimeError:
+            return "accepted by Facebook, status not confirmed", video_id
+
+        phases = [
+            status.get(name)
+            for name in ("uploading_phase", "processing_phase", "publishing_phase")
+        ]
+        states = [
+            str(phase.get("status", "")).lower()
+            for phase in phases if isinstance(phase, dict)
+        ]
+        if str(status.get("video_status", "")).lower() in ("error", "failed") or any(
+            state in ("error", "failed") for state in states
+        ):
+            raise RuntimeError("Facebook reported a Reel processing/publishing error")
+
+        publishing = status.get("publishing_phase")
+        if not isinstance(publishing, dict):
+            publishing = {}
+        if (
+            str(status.get("publish_status", "")).lower() == "published"
+            or str(publishing.get("publish_status", "")).lower() == "published"
+            or str(publishing.get("status", "")).lower() in ("completed", "complete")
+        ):
+            return "published", video_id
+        if attempt + 1 < POLL_ATTEMPTS:
+            time.sleep(POLL_INTERVAL)
+    return "still processing", video_id
+
+
+def publish_video_with_cover(path, text, cover, suffix):
+    page = os.environ["FACEBOOK_PAGE_ID"]
+    token = os.environ["FACEBOOK_PAGE_ACCESS_TOKEN"]
+    mime = "image/png" if suffix == ".png" else "image/jpeg"
+    with Path(path).open("rb") as source:
+        payload = graph_call(
+            "POST", f"{GRAPH}/{page}/videos", token,
+            data={
+                "access_token": token,
+                "description": text,
+                "published": "true",
+            },
+            files={
+                "source": ("upload.mp4", source, "video/mp4"),
+                "thumb": ("cover" + suffix, cover, mime),
+            },
+            timeout=(30, 180),
+        )
+    video_id = str(payload.get("id", ""))
+    if not video_id.isdecimal():
+        raise RuntimeError("Video upload not confirmed")
+    return poll_video_status(video_id, token)
+
+
 def publish_video(path, text, generated):
     page = os.environ["FACEBOOK_PAGE_ID"]
     token = os.environ["FACEBOOK_PAGE_ACCESS_TOKEN"]
     endpoint = f"{GRAPH}/{page}/video_reels"
-
     start = graph_call(
         "POST", endpoint, token,
         json={"upload_phase": "start", "access_token": token},
@@ -401,55 +463,22 @@ def publish_video(path, text, generated):
     )
     if finish.get("success") is not True:
         raise RuntimeError("Reel finish not confirmed")
-
-    for attempt in range(POLL_ATTEMPTS):
-        try:
-            payload = graph_call(
-                "GET", f"{GRAPH}/{video_id}", token,
-                params={"fields": "status"},
-            )
-            status = payload.get("status")
-            if not isinstance(status, dict):
-                raise RuntimeError("Invalid Reel status response")
-        except RuntimeError:
-            return "accepted by Facebook, status not confirmed", video_id
-
-        phases = [
-            status.get(name)
-            for name in ("uploading_phase", "processing_phase", "publishing_phase")
-        ]
-        states = [
-            str(phase.get("status", "")).lower()
-            for phase in phases if isinstance(phase, dict)
-        ]
-        if str(status.get("video_status", "")).lower() in ("error", "failed") or any(
-            state in ("error", "failed") for state in states
-        ):
-            raise RuntimeError("Facebook reported a Reel processing/publishing error")
-
-        publishing = status.get("publishing_phase")
-        if not isinstance(publishing, dict):
-            publishing = {}
-        if (
-            str(status.get("publish_status", "")).lower() == "published"
-            or str(publishing.get("publish_status", "")).lower() == "published"
-            or str(publishing.get("status", "")).lower() in ("completed", "complete")
-        ):
-            return "published", video_id
-        if attempt + 1 < POLL_ATTEMPTS:
-            time.sleep(POLL_INTERVAL)
-
-    return "still processing", video_id
+    return poll_video_status(video_id, token)
 
 
 def main():
     text = caption()
     image_value = os.environ.get("MANUAL_IMAGE", "")
     video_value = os.environ.get("MANUAL_VIDEO", "")
+    cover_value = os.environ.get("MANUAL_COVER", "")
     if image_value and video_value:
         raise ValueError("Choose image or video, not both")
-    image, suffix = image_bytes(image_value)
     generated = ai_generated() if video_value else None
+    if cover_value and (not video_value or generated is not False):
+        raise ValueError("Cover requires video and ai_generated=false")
+
+    image, suffix = image_bytes(image_value)
+    cover, cover_suffix = image_bytes(cover_value) if cover_value else (None, None)
     main_branch = os.environ.get("GITHUB_REF") == "refs/heads/main"
     present = {name: bool(os.environ.get(name)) for name in SECRETS}
 
@@ -465,6 +494,11 @@ def main():
             if video:
                 summary(f"Video: {measured}")
                 summary(f"AI generated: {str(generated).lower()}")
+                summary(f"Cover: {image_status(cover)}")
+                summary(
+                    "Route: /videos (multipart source + thumb)"
+                    if cover is not None else "Route: /video_reels"
+                )
             else:
                 summary("AI label: not set for photo/text posts.")
             summary(f"Branch: {'main' if main_branch else 'not main'}")
@@ -498,7 +532,12 @@ def main():
         # Keep the tag on every unconfirmed outcome.
         try:
             if video:
-                outcome, video_id = publish_video(video, text, generated)
+                if cover is not None:
+                    outcome, video_id = publish_video_with_cover(
+                        video, text, cover, cover_suffix
+                    )
+                else:
+                    outcome, video_id = publish_video(video, text, generated)
                 summary(f"### {outcome.capitalize()}")
                 summary(f"Reel video ID: `{video_id}`")
                 if outcome != "published":
