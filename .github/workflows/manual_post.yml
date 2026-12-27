@@ -17,6 +17,11 @@ on:
         required: false
         default: ''
         type: string
+      cover:
+        description: 'assets/manual/... or direct HTTPS PNG/JPEG URL (non-AI video only)'
+        required: false
+        default: ''
+        type: string
       ai_generated:
         description: 'AI-generated disclosure (video only)'
         required: true
@@ -58,6 +63,7 @@ jobs:
           MANUAL_IMAGE: ${{ inputs.image }}
           MANUAL_VIDEO: ${{ inputs.video }}
           MANUAL_AI_GENERATED: ${{ inputs.ai_generated }}
+          MANUAL_COVER: ${{ inputs.cover }}
           MANUAL_DRY_RUN: ${{ inputs.dry_run }}
           GITHUB_TOKEN: ${{ github.token }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
