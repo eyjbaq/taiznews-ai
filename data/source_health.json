@@ -43,11 +43,11 @@
       "state": "failing"
     },
     "جوجل نيوز (تعز)": {
-      "first_failed_at": "2026-12-27T15:01:41Z",
-      "last_error": "http_error",
-      "last_http_status": 503,
-      "last_ok_at": "2026-12-27T14:25:55Z",
-      "state": "failing"
+      "first_failed_at": null,
+      "last_error": null,
+      "last_http_status": 200,
+      "last_ok_at": "2026-12-27T17:01:20Z",
+      "state": "ok"
     },
     "سبأ نت": {
       "first_failed_at": "2026-12-02T08:41:06Z",
