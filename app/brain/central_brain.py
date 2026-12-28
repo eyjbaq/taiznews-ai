@@ -607,6 +607,22 @@ class CentralBrain:
             min_importance_score = 55 if is_peak_hour else 50
             allow_yemen_trend = yemen_rem > 0 and should_run
 
+        # Videos only 14:00-20:59 Yemen time; outside it (urgent included) use a photo card.
+        if is_quiet_hour:
+            # Stay URGENT_ONLY / should_run=False; only the format changes.
+            allowed_formats = ["photo_card"] if photos_rem > 0 else []
+            allow_urgent_override = bool(allowed_formats)
+            decision = "URGENT_ONLY" if allow_urgent_override else "SKIP"
+        elif not (14 <= hour <= 20):
+            non_video_formats = [
+                fmt for fmt in allowed_formats
+                if fmt not in ("standard_reel", "map_reel", "photo_card")
+            ]
+            allowed_formats = (["photo_card"] if photos_rem > 0 else []) + non_video_formats
+            should_run = bool(allowed_formats)
+            decision = "PUBLISH" if should_run else "SKIP"
+            allow_yemen_trend = yemen_rem > 0 and should_run
+
         top_fmt = self._top_performer(memory.get("format_performance", {}))
         top_cat = self._top_performer(memory.get("category_performance", {}))
         preferred_voice = self._select_preferred_voice(memory)
